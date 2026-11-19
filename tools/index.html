@@ -17,7 +17,7 @@
 <div class="preview"><div class="wrap">Preview - this site is being built. Pages and content will change.</div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>Tom<b>Specs</b></span></a>
-  <nav><a href="/">Home</a><a href="/method/">Method</a><a href="/tools/" aria-current="page">Tools</a><a href="/get-started/">Get started</a><a href="/docs/">Docs</a></nav>
+  <nav><a href="/">Home</a><a href="/method/">Method</a><a href="/flow/">Flow</a><a href="/tooling/">Tooling</a><a href="/tools/" aria-current="page">Packages</a><a href="/get-started/">Get started</a><a href="/docs/">Docs</a></nav>
 </div></header>
 <main>
 <section><div class="wrap prose">
@@ -39,45 +39,32 @@
     <div class="card"><div class="tag">DOCSPECS</div><h3>Structured Markdown</h3>
       <p>Markdown documents that declare their schema in a header and give every heading a stable section id. A schema says which sections are required and what they hold; the validator checks a document against it. Every TomSpecs document has a DocSpecs rendition.</p>
       <ul><li><code>tom_doc_specs</code> - schemas and validation</li><li><code>tom_doc_scanner</code> - the Markdown parser</li></ul></div>
-    <div class="card"><div class="tag">CLI</div><h3>Validation and review tools</h3>
-      <p><code>validate_spec</code> checks any project's document on three tiers - it decodes against the model, meets its DocSpecs schema, and holds valid values and resolving references. <code>extract_answers</code> collects a review round's answers; <code>generate_registry_tests</code> writes the registry test suites of Phase 5; <code>outliner</code> renders the model's class tree.</p>
-      <ul><li><code>tom_specs_clitool</code></li></ul></div>
+    <div class="card"><div class="tag">CLI</div><h3>One binary: <code>tomspecs</code></h3>
+      <p>Every command-line tool as a command: <code>:spec-validate</code> checks any project's document on three tiers - it decodes against the model, meets its DocSpecs schema, and holds valid values and resolving references; <code>:spec-*</code> run the process checks; <code>:codespecs-*</code> and <code>:ir-*</code> carry Phase 4; the generators and documentation gates complete it.</p>
+      <ul><li><code>tom_specs_clitool</code> - on pub.dev with the separate tools until the next release</li></ul></div>
     <div class="card"><div class="tag">CODESPECS</div><h3>Specifications to code</h3>
-      <p>The <code>Cs*</code> annotation family that marks a CodeSpec, the back-link annotation that cites its source sections, and the few classes Tom Core does not yet provide. The extract generator - in every runtime - routes each section to its code area; <code>validate_codespecs</code> runs the derivation contract's 41 checks over a generated project trio.</p>
-      <ul><li><code>tom_code_specs</code>, <code>tom_core_codespecs</code></li><li><code>validate_codespecs</code> in <code>tom_specs_clitool</code></li></ul></div>
+      <p>The <code>Cs*</code> annotation family that marks a CodeSpec, the back-link annotation that cites its source sections, and the few classes Tom Core does not yet provide. The extract generator - in every runtime - routes each section to its code area; <code>tomspecs :codespecs-validate</code> runs the derivation contract's 47 checks over the IR or a generated project trio, and IR Specs map the IR to a Dart trio or to TypeScript, Go, Java and C# units.</p>
+      <ul><li><code>tom_code_specs</code>, <code>tom_core_codespecs</code></li><li>IR Specs and validation in <code>tom_specs_clitool</code></li></ul></div>
     <div class="card"><div class="tag">VS CODE</div><h3>Tom AI extension</h3>
-      <p>About sixty specification and CodeSpecs agent tools, running on the TypeScript runtime: outline, search, reflect and edit a specification in batches; annotate, answer and merge review rounds; run the CodeSpecs gate, extraction, verdicts and validation. A process view walks a quest through its phases, steps and gates, and a prompt queue hands each step to an agent.</p>
+      <p>The workbench the process runs in today: the MD Browser for review in the documents, a process engine with runs, gates and subprocesses, a prompt queue handing each step to an agent, and 231 tools - about sixty of them on specifications and CodeSpecs - also served over MCP. <a href="/tooling/">More on the tooling page.</a></p>
       <ul><li>source: <a href="https://github.com/al-the-bear/tom_vscode">al-the-bear/tom_vscode</a></li><li>not yet on the Marketplace</li></ul></div>
   </div>
 </div></section>
 
 <section><div class="wrap prose">
   <h2>How the pieces fit</h2>
-  <pre>tom_specs_core  (annotations)
-      |
-tom_specs_model (the model, 14 document roots)
-      |  generate_som
-      v
-tom_som_&lt;lang&gt;_v0  typed facade + metadata + DocSpecs schemas   x 9 languages
-tom_som_&lt;lang&gt;_runtime  documents, YAML/Markdown, validation,
-                       review annotations, CodeSpecs extraction
-      |
-      +-- tom_specs_clitool   validate_spec, extract_answers, validate_codespecs, ...
-      +-- Tom AI extension    the tomAi_spec* and CodeSpecs tools, the process view
-      +-- your own tools      read and write specifications in your language
-
-tom_code_specs + tom_core_codespecs  -&gt;  the generated CodeSpecs trio
-                                         &lt;app&gt;_codespec_{shared,client,server}</pre>
+  <figure class="diagram">
+    <img src="/assets/diagrams/code-stack.svg" alt="tom_specs_core and tom_specs_model feed the SOM generator, which writes facades and runtimes for nine languages, held together by the conformance corpus; tomspecs, the VS Code extension, the editors and your own tools use them." width="1120" height="500">
+  </figure>
   <h3>Every edit through the model</h3>
   <p>Whether a person types in the editor, an agent calls a tool, or a script uses a runtime, an edit is checked
   against the model: a path that does not exist is refused with the nearest one that does, a value of the wrong
   type is refused with the field's type and domain, and a batch of edits is written all at once or not at all.
   That is what makes it safe to let an agent write directly into a specification.</p>
-  <h3>In development</h3>
-  <p><b>The spec editor</b> (<code>tom_specs_editor</code>) is a desktop application for working through the
-  process: a model-driven document editor with structure browser, review and an embedded agent for Phases 2 and 3,
-  and phase surfaces for CodeSpecs and implementation. A run surface for Phase 4, the implementation and
-  acceptance views, deployment and operations follow in that order. It is not released yet.</p>
+  <h3>The spec editor</h3>
+  <p><code>tom_specs_editor</code>, in Tom Forge, is the model-driven authoring editor: every field with its type and
+  help, an embedded agent that edits the model, undo and a change log. It is not released yet; the process itself runs
+  in the VS Code extension (see <a href="/tooling/">Tooling</a>).</p>
 </div></section>
 
 <section><div class="wrap prose">

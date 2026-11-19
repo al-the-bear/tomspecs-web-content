@@ -1,0 +1,90 @@
+<svg viewBox="0 0 1120 400" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Quality inside a phase">
+<title>Quality inside a phase</title>
+<desc>Every deliverable loops between its progress role and its quality role: in progress, quality review, rework on must-fix findings, then human review until approved. Every document of Phases 2 and 3 passes Draft, Reviewed, Verified and Accepted; a failure at any stage returns it to Draft with a findings report.</desc>
+<defs>
+  <marker id="ql-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="ql-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="ql-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="ql-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="ql-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="400" rx="22" fill="#F4F8FB"/>
+<rect x="16" y="20" width="540" height="362" rx="14" fill="#EAF4FA" stroke="#CFE6F2"/>
+<text x="36" y="46" class="ttl">Every deliverable</text>
+<rect x="36" y="120" width="150" height="70" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="111" y="151" text-anchor="middle" class="lbl">In progress</text>
+<text x="111" y="167" text-anchor="middle" class="cap">progress role</text>
+<rect x="220" y="120" width="150" height="70" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="295" y="151" text-anchor="middle" class="lbl">Quality review</text>
+<text x="295" y="167" text-anchor="middle" class="cap">quality role</text>
+<rect x="404" y="120" width="136" height="70" rx="10" fill="#E6F5EC" stroke="#9ED3B3"/>
+<text x="472" y="151" text-anchor="middle" class="lbl">Human review</text>
+<text x="472" y="167" text-anchor="middle" class="cap">you</text>
+<rect x="220" y="252" width="150" height="70" rx="10" fill="#FBEFF8" stroke="#E2B4D8"/>
+<text x="295" y="283" text-anchor="middle" class="lbl">Rework</text>
+<text x="295" y="299" text-anchor="middle" class="cap">progress role</text>
+<rect x="404" y="252" width="136" height="70" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="472" y="290.5" text-anchor="middle" class="lblw">Approved</text>
+<path d="M186 155 L218 155" class="edge" marker-end="url(#ql-a)"/>
+<path d="M370 155 L402 155" class="edgeG" marker-end="url(#ql-g)"/>
+<text x="386" y="110" text-anchor="middle" class="lg">no must-fix</text>
+<path d="M295 190 L295 250" class="edgeU" marker-end="url(#ql-u)"/>
+<text x="304" y="226" class="lu">must-fix</text>
+<path d="M220 287 L111 287 L111 192" class="edge" marker-end="url(#ql-a)"/>
+<path d="M472 190 L472 250" class="edgeG" marker-end="url(#ql-g)"/>
+<text x="480" y="226" class="lg">approved</text>
+<path d="M472 120 L472 80 L111 80 L111 118" class="edgeU" marker-end="url(#ql-u)"/>
+<text x="290" y="72" text-anchor="middle" class="lu">changes needed</text>
+<text x="36" y="356" class="note">Correct · consistent · comprehensive · well-structured</text>
+<rect x="576" y="20" width="528" height="362" rx="14" fill="#FFF7ED" stroke="#F3D6BE"/>
+<text x="596" y="46" class="ttl">Every document, Phases 2 and 3</text>
+<rect x="594" y="110" width="112" height="110" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="650" y="146" text-anchor="middle" class="lbl">Draft</text>
+<text x="650" y="162" text-anchor="middle" class="cap">schema valid</text>
+<text x="650" y="177" text-anchor="middle" class="cap">no empty required</text>
+<text x="650" y="192" text-anchor="middle" class="cap">section</text>
+<rect x="722" y="110" width="112" height="110" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="778" y="146" text-anchor="middle" class="lbl">Reviewed</text>
+<text x="778" y="162" text-anchor="middle" class="cap">complete, faithful</text>
+<text x="778" y="177" text-anchor="middle" class="cap">to its Blueprint</text>
+<text x="778" y="192" text-anchor="middle" class="cap">region, unambiguous</text>
+<rect x="850" y="110" width="112" height="110" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="906" y="146" text-anchor="middle" class="lbl">Verified</text>
+<text x="906" y="162" text-anchor="middle" class="cap">references resolve,</text>
+<text x="906" y="177" text-anchor="middle" class="cap">consistent with</text>
+<text x="906" y="192" text-anchor="middle" class="cap">related documents</text>
+<rect x="978" y="110" width="112" height="110" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="1034" y="146" text-anchor="middle" class="lblw">Accepted</text>
+<text x="1034" y="162" text-anchor="middle" class="capw">your review</text>
+<text x="1034" y="177" text-anchor="middle" class="capw">where the phase</text>
+<text x="1034" y="192" text-anchor="middle" class="capw">requires it</text>
+<path d="M706 165 L720 165" class="edge" marker-end="url(#ql-a)"/>
+<path d="M834 165 L848 165" class="edge" marker-end="url(#ql-a)"/>
+<path d="M962 165 L976 165" class="edge" marker-end="url(#ql-a)"/>
+<path d="M906.0 220 L906.0 270 L650.0 270 L650.0 222" class="edgeU" marker-end="url(#ql-u)"/>
+<path d="M778.0 220 L778.0 270" class="edgeU"/>
+<text x="598" y="294" class="lu">any failure: back to Draft with a findings report</text>
+<text x="596" y="338" class="note">The phase gate passes only when every required</text>
+<text x="596" y="356" class="note">document is Accepted.</text>
+</svg>

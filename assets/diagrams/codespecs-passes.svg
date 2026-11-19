@@ -1,0 +1,105 @@
+<svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Phase 4: from the specification to code">
+<title>Phase 4: from the specification to code</title>
+<desc>Phase 4 opens with the generation units and a starting gate (Stage A). Pass 1, the extract generator, writes one verbatim extract per CodeSpecs area; Stage B judges per area whether its extract suffices, and every gap becomes a decision-needed todo; Stage C files the todo tree. Pass 2, the authoring agent, writes the IR one step at a time from the extracts alone; each generation unit's mapper writes the code, standard emitters write OpenAPI, JSON Schema, ICU, AsyncAPI and Markdown, and validation runs 47 checks.</desc>
+<defs>
+  <marker id="cs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="cs-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="cs-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="cs-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="cs-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="560" rx="22" fill="#F4F8FB"/>
+<rect x="16" y="20" width="1088" height="210" rx="14" fill="#F3ECF7" stroke="#DDC9E8"/>
+<text x="36" y="46" class="ttl">Into Phase 4 · the specification must be good enough</text>
+<rect x="32" y="70" width="196" height="112" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="130" y="107" text-anchor="middle" class="lbl">Specification</text>
+<text x="130" y="123" text-anchor="middle" class="cap">twelve documents</text>
+<text x="130" y="138" text-anchor="middle" class="cap">CGP routing per section</text>
+<text x="130" y="153" text-anchor="middle" class="cap">generation units</text>
+<rect x="248" y="70" width="196" height="112" rx="10" fill="#0F7FB0" stroke="#0F7FB0"/>
+<text x="346" y="107" text-anchor="middle" class="lblw">Stage A · starting gate</text>
+<text x="346" y="123" text-anchor="middle" class="capw2">schema complete, values</text>
+<text x="346" y="138" text-anchor="middle" class="capw2">valid, routing total,</text>
+<text x="346" y="153" text-anchor="middle" class="capw2">sources present</text>
+<rect x="464" y="70" width="196" height="112" rx="10" fill="#FFFFFF" stroke="#C9B6D8"/>
+<text x="562" y="107" text-anchor="middle" class="lbl">Pass 1 · extract</text>
+<text x="562" y="123" text-anchor="middle" class="cap">one extract per area,</text>
+<text x="562" y="138" text-anchor="middle" class="cap">verbatim, with its source</text>
+<text x="562" y="153" text-anchor="middle" class="cap">in all nine runtimes</text>
+<rect x="680" y="70" width="196" height="112" rx="10" fill="#FFFFFF" stroke="#C9B6D8"/>
+<text x="778" y="107" text-anchor="middle" class="lbl">Stage B · verdicts</text>
+<text x="778" y="123" text-anchor="middle" class="cap">per area: sufficient,</text>
+<text x="778" y="138" text-anchor="middle" class="cap">not applicable or</text>
+<text x="778" y="153" text-anchor="middle" class="cap">insufficient → a question</text>
+<rect x="896" y="70" width="196" height="112" rx="10" fill="#FFFFFF" stroke="#C9B6D8"/>
+<text x="994" y="107" text-anchor="middle" class="lbl">Stage C · todo tree</text>
+<text x="994" y="123" text-anchor="middle" class="cap">open questions first,</text>
+<text x="994" y="138" text-anchor="middle" class="cap">then scaffolding and</text>
+<text x="994" y="153" text-anchor="middle" class="cap">31 authoring steps</text>
+<path d="M228 126 L246 126" class="edge" marker-end="url(#cs-a)"/>
+<path d="M444 126 L462 126" class="edge" marker-end="url(#cs-a)"/>
+<path d="M660 126 L678 126" class="edge" marker-end="url(#cs-a)"/>
+<path d="M876 126 L894 126" class="edge" marker-end="url(#cs-a)"/>
+<text x="778" y="206" text-anchor="middle" class="lu">a gap pauses the run: decision-needed</text>
+<rect x="16" y="256" width="1088" height="286" rx="14" fill="#EAF4FA" stroke="#CFE6F2"/>
+<text x="36" y="282" class="ttl">Pass 2 and mapping · code from the IR</text>
+<path d="M994.0 182 L994.0 238 L140.0 238 Q130.0 238 130.0 248 L130.0 300" class="edge" marker-end="url(#cs-a)"/>
+<rect x="32" y="302" width="196" height="112" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="130" y="339" text-anchor="middle" class="lbl">Pass 2 · authoring agent</text>
+<text x="130" y="355" text-anchor="middle" class="cap">one step at a time,</text>
+<text x="130" y="370" text-anchor="middle" class="cap">from its extracts alone,</text>
+<text x="130" y="385" text-anchor="middle" class="cap">by the derivation contract</text>
+<rect x="258" y="302" width="170" height="112" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="343" y="339" text-anchor="middle" class="lbl">IR Specs</text>
+<text x="343" y="355" text-anchor="middle" class="cap">one document per area</text>
+<text x="343" y="370" text-anchor="middle" class="cap">language-neutral</text>
+<text x="343" y="385" text-anchor="middle" class="cap">&lt;CE-CODE&gt;_….ir.yaml</text>
+<path d="M228 358 L256 358" class="edge" marker-end="url(#cs-a)"/>
+<rect x="458" y="296" width="330" height="124" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="623" y="318" text-anchor="middle" class="lbl">Mappers · one per generation unit</text>
+<text x="474" y="340" class="cap">· dart-tom · the Dart trio, default</text>
+<text x="474" y="356" class="cap">· TypeScript · React web, Expo mobile, Hono</text>
+<text x="474" y="372" class="cap">· Go · net/http, chi, sqlc</text>
+<text x="474" y="388" class="cap">· Java · Spring Boot, JPA, Flyway</text>
+<text x="474" y="404" class="cap">· C# · ASP.NET Core, EF Core</text>
+<path d="M428 358 L456 358" class="edge" marker-end="url(#cs-a)"/>
+<rect x="818" y="296" width="270" height="56" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="953" y="320" text-anchor="middle" class="lblw">Generated packages</text>
+<text x="953" y="336" text-anchor="middle" class="capw">the Dart trio, or each unit of the register</text>
+<rect x="818" y="364" width="270" height="56" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="953" y="388" text-anchor="middle" class="lblw">Compiles, does not run</text>
+<text x="953" y="404" text-anchor="middle" class="capw">every declaration cites its sections</text>
+<path d="M788 330 L816 324" class="edge" marker-end="url(#cs-a)"/>
+<path d="M788 380 L816 392" class="edge" marker-end="url(#cs-a)"/>
+<rect x="258" y="444" width="260" height="72" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="388" y="468.5" text-anchor="middle" class="lbl">Standard emitters</text>
+<text x="388" y="484.5" text-anchor="middle" class="cap">OpenAPI 3.1 · JSON Schema · ICU</text>
+<text x="388" y="499.5" text-anchor="middle" class="cap">AsyncAPI 3 · Markdown</text>
+<path d="M343 414 L343 442" class="edge" marker-end="url(#cs-a)"/>
+<rect x="548" y="444" width="540" height="72" rx="10" fill="#0F7FB0" stroke="#0F7FB0"/>
+<text x="818" y="468.5" text-anchor="middle" class="lblw">Validation · 47 checks</text>
+<text x="818" y="484.5" text-anchor="middle" class="capw2">derivation contract, back-links both ways, determinism of two runs,</text>
+<text x="818" y="499.5" text-anchor="middle" class="capw2">extracts copied verbatim — on the IR or on the code</text>
+<path d="M953 420 L953 442" class="edgeC" marker-end="url(#cs-c)"/>
+</svg>

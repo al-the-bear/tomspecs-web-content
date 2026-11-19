@@ -1,0 +1,124 @@
+<svg viewBox="0 0 1120 620" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="The TomSpecs project flow">
+<title>The TomSpecs project flow</title>
+<desc>Eight phases with eight quality gates: Project Idea, Solution Blueprint and Detailed Specifications (specification), CodeSpecs, then Test Derivation, Implementation and Application Candidate, then Release Candidate into production. A change to a running application is a run of its own in change mode: Phase 0 (change intent and impact, gate G0), the phases the change touches, and Phase 8C (regression and pull request, gate G8C).</desc>
+<defs>
+  <marker id="fo-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="fo-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="fo-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="fo-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="fo-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="620" rx="22" fill="#F4F8FB"/>
+<rect x="16" y="34" width="806" height="150" rx="14" fill="#FFF7ED" stroke="#F3D6BE"/>
+<text x="36" y="60" class="ttl">Specification · documents</text>
+<rect x="862" y="34" width="242" height="150" rx="14" fill="#F3ECF7" stroke="#DDC9E8"/>
+<text x="882" y="60" class="ttl">CodeSpecs · code as spec</text>
+<rect x="30" y="74" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="135" y="108.5" text-anchor="middle" class="lbl">1 · Project Idea</text>
+<text x="135" y="124.5" text-anchor="middle" class="cap">notes, documents, transcripts</text>
+<text x="135" y="139.5" text-anchor="middle" class="cap">captured, not filtered</text>
+<rect x="313" y="74" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="418" y="108.5" text-anchor="middle" class="lbl">2 · Solution Blueprint</text>
+<text x="418" y="124.5" text-anchor="middle" class="cap">one document, filled mostly by AI</text>
+<text x="418" y="139.5" text-anchor="middle" class="cap">SBP · the expansion point</text>
+<rect x="596" y="74" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="701" y="108.5" text-anchor="middle" class="lbl">3 · Detailed Specifications</text>
+<text x="701" y="124.5" text-anchor="middle" class="cap">twelve documents from the SBP</text>
+<text x="701" y="139.5" text-anchor="middle" class="cap">CLA TOM IFM RSP … TRP</text>
+<rect x="879" y="74" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#C9B6D8"/>
+<text x="984" y="108.5" text-anchor="middle" class="lbl">4 · CodeSpecs</text>
+<text x="984" y="124.5" text-anchor="middle" class="cap">extract, author the IR, map</text>
+<text x="984" y="139.5" text-anchor="middle" class="cap">compiles, does not run</text>
+<path d="M240 120 L311 120" class="edge" marker-end="url(#fo-a)"/>
+<rect x="256.5" y="109" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="276.5" y="124.5" text-anchor="middle" class="gate">G1</text>
+<path d="M523 120 L594 120" class="edge" marker-end="url(#fo-a)"/>
+<rect x="539.5" y="109" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="559.5" y="124.5" text-anchor="middle" class="gate">G2</text>
+<path d="M806 120 L877 120" class="edge" marker-end="url(#fo-a)"/>
+<rect x="822.5" y="109" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="842.5" y="124.5" text-anchor="middle" class="gate">G3</text>
+<rect x="16" y="230" width="806" height="150" rx="14" fill="#EAF4FA" stroke="#CFE6F2"/>
+<text x="36" y="256" class="ttl">Build and accept · tests first</text>
+<rect x="862" y="230" width="242" height="150" rx="14" fill="#EEF2F6" stroke="#D7E1EA"/>
+<text x="882" y="256" class="ttl">Release</text>
+<path d="M984.0 166 L984.0 205 L145.0 205 Q135.0 205 135.0 215 L135.0 268" class="edge" marker-end="url(#fo-a)"/>
+<rect x="540" y="194" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="560" y="209.5" text-anchor="middle" class="gate">G4</text>
+<rect x="30" y="270" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="135" y="304.5" text-anchor="middle" class="lbl">5 · Test Derivation</text>
+<text x="135" y="320.5" text-anchor="middle" class="cap">tests from spec and CodeSpecs</text>
+<text x="135" y="335.5" text-anchor="middle" class="cap">all red before any code</text>
+<rect x="313" y="270" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="418" y="304.5" text-anchor="middle" class="lbl">6 · Implementation</text>
+<text x="418" y="320.5" text-anchor="middle" class="cap">business code until green</text>
+<text x="418" y="335.5" text-anchor="middle" class="cap">schema → data → server → UI</text>
+<rect x="596" y="270" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="701" y="304.5" text-anchor="middle" class="lbl">7 · Application Candidate</text>
+<text x="701" y="320.5" text-anchor="middle" class="cap">test deployment, QAP run</text>
+<text x="701" y="335.5" text-anchor="middle" class="cap">human sign-off at G7</text>
+<rect x="879" y="270" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#CBD6E0"/>
+<text x="984" y="304.5" text-anchor="middle" class="lbl">8 · Release Candidate</text>
+<text x="984" y="320.5" text-anchor="middle" class="cap">production, rollback, rollout</text>
+<text x="984" y="335.5" text-anchor="middle" class="cap">optional multi-tenant</text>
+<path d="M240 316 L311 316" class="edge" marker-end="url(#fo-a)"/>
+<rect x="256.5" y="305" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="276.5" y="320.5" text-anchor="middle" class="gate">G5</text>
+<path d="M523 316 L594 316" class="edge" marker-end="url(#fo-a)"/>
+<rect x="539.5" y="305" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="559.5" y="320.5" text-anchor="middle" class="gate">G6</text>
+<path d="M806 316 L877 316" class="edge" marker-end="url(#fo-a)"/>
+<rect x="822.5" y="305" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="842.5" y="320.5" text-anchor="middle" class="gate">G7</text>
+<rect x="879" y="462" width="210" height="92" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="984" y="496.5" text-anchor="middle" class="lblw">Production</text>
+<text x="984" y="512.5" text-anchor="middle" class="capw">the application runs</text>
+<text x="984" y="527.5" text-anchor="middle" class="capw">upgrades run in change mode</text>
+<path d="M984.0 362 L984.0 460" class="edge" marker-end="url(#fo-a)"/>
+<rect x="964" y="401" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="984" y="416.5" text-anchor="middle" class="gate">G8</text>
+<rect x="16" y="424" width="806" height="150" rx="14" fill="#EDF7F1" stroke="#C8E4D2"/>
+<text x="36" y="450" class="ttl">Change mode · a change is a run of its own</text>
+<rect x="30" y="464" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="135" y="498.5" text-anchor="middle" class="lbl">0 · Change Intent and Impact</text>
+<text x="135" y="514.5" text-anchor="middle" class="cap">intent, impact walk, effort</text>
+<text x="135" y="529.5" text-anchor="middle" class="cap">branch change/&lt;id&gt;</text>
+<rect x="313" y="464" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="418" y="498.5" text-anchor="middle" class="lbl">1–7 · only what changes</text>
+<text x="418" y="514.5" text-anchor="middle" class="cap">existing documents updated</text>
+<text x="418" y="529.5" text-anchor="middle" class="cap">CodeSpecs and IR delta</text>
+<rect x="596" y="464" width="210" height="92" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="701" y="498.5" text-anchor="middle" class="lbl">8C · Regression and PR</text>
+<text x="701" y="514.5" text-anchor="middle" class="cap">against the frozen baseline</text>
+<text x="701" y="529.5" text-anchor="middle" class="cap">a tested pull request</text>
+<path d="M240 510 L311 510" class="edge" marker-end="url(#fo-a)"/>
+<rect x="256.5" y="499" width="40" height="22" rx="11" fill="#0F7FB0"/>
+<text x="276.5" y="514.5" text-anchor="middle" class="gate">G0</text>
+<path d="M523 510 L594 510" class="edge" marker-end="url(#fo-a)"/>
+<path d="M806 510 L877 510" class="edge" marker-end="url(#fo-a)"/>
+<rect x="816.5" y="499" width="52" height="22" rx="11" fill="#0F7FB0"/>
+<text x="842.5" y="514.5" text-anchor="middle" class="gate">G8C</text>
+<path d="M984.0 554 L984.0 596 L135.0 596 L135.0 558" class="edgeU" marker-end="url(#fo-u)"/>
+<text x="560" y="590" text-anchor="middle" class="lu">change request: features, fixes, compliance, new integrations</text>
+</svg>

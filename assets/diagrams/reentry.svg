@@ -1,0 +1,58 @@
+<svg viewBox="0 0 1120 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Phase re-entry">
+<title>Phase re-entry</title>
+<desc>When a later phase finds a defect that belongs to an earlier phase, the process re-enters that phase: a specification gap found during CodeSpecs work goes back to Phase 3, a CodeSpecs issue found during implementation back to Phase 4. The fix runs through the normal loop.</desc>
+<defs>
+  <marker id="re-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="re-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="re-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="re-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="re-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="250" rx="22" fill="#F4F8FB"/>
+<rect x="40" y="50" width="220" height="70" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="150" y="81" text-anchor="middle" class="lbl">Phase 3 · specify</text>
+<text x="150" y="97" text-anchor="middle" class="cap">the documents</text>
+<rect x="340" y="50" width="220" height="70" rx="10" fill="#FFFFFF" stroke="#C9B6D8"/>
+<text x="450" y="81" text-anchor="middle" class="lbl">Phase 4 · CodeSpecs</text>
+<text x="450" y="97" text-anchor="middle" class="cap">extracts, IR, code</text>
+<rect x="640" y="50" width="220" height="70" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="750" y="81" text-anchor="middle" class="lbl">Phases 5–6 · build</text>
+<text x="750" y="97" text-anchor="middle" class="cap">tests, then code</text>
+<path d="M260 85 L338 85" class="edge" marker-end="url(#re-a)"/>
+<path d="M560 85 L638 85" class="edge" marker-end="url(#re-a)"/>
+<path d="M450 120 L450 170 L150 170 L150 122" class="edgeU" marker-end="url(#re-u)"/>
+<text x="300" y="192" text-anchor="middle" class="lu">a specification gap found</text>
+<text x="300" y="208" text-anchor="middle" class="lu">during CodeSpecs work</text>
+<path d="M750 120 L750 170 L460 170 L460 122" class="edgeU" marker-end="url(#re-u)"/>
+<text x="605" y="192" text-anchor="middle" class="lu">a CodeSpecs issue found</text>
+<text x="605" y="208" text-anchor="middle" class="lu">during implementation</text>
+<rect x="890" y="30" width="210" height="190" rx="14" fill="#EEF2F6" stroke="#D7E1EA"/>
+<text x="906" y="62" class="cap">The quality role that finds</text>
+<text x="906" y="82" class="cap">it escalates to the owning</text>
+<text x="906" y="102" class="cap">phase. The fix runs through</text>
+<text x="906" y="122" class="cap">the normal loop; whatever</text>
+<text x="906" y="142" class="cap">was derived from the</text>
+<text x="906" y="162" class="cap">changed part is checked</text>
+<text x="906" y="182" class="cap">again.</text>
+</svg>

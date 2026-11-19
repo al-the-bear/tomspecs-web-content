@@ -1,0 +1,72 @@
+<svg viewBox="0 0 1120 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="How a gate is run">
+<title>How a gate is run</title>
+<desc>A generic checklist per gate is copied and adapted into the project checklist; the gate prompt takes in open answers and evaluates every criterion against evidence; the gate report carries a recommendation; you decide with the gate buttons. A passed gate leads through the post-gate todos to the next phase; a failed gate goes back to the gate's onFail step and only the failed criteria are checked again.</desc>
+<defs>
+  <marker id="gf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="gf-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="gf-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="gf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="gf-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="360" rx="22" fill="#F4F8FB"/>
+<rect x="30" y="40" width="210" height="82" rx="10" fill="#FFFFFF" stroke="#CBD6E0"/>
+<text x="135" y="69.5" text-anchor="middle" class="lbl">Generic checklist</text>
+<text x="135" y="85.5" text-anchor="middle" class="cap">gate_checklists/</text>
+<text x="135" y="100.5" text-anchor="middle" class="cap">G&lt;N&gt;.checklist.yaml</text>
+<rect x="30" y="160" width="210" height="96" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="135" y="189" text-anchor="middle" class="lbl">Project checklist</text>
+<text x="135" y="205" text-anchor="middle" class="cap">&lt;spec-root&gt;/gates/</text>
+<text x="135" y="220" text-anchor="middle" class="cap">add and narrow freely; remove</text>
+<text x="135" y="235" text-anchor="middle" class="cap">only with a justification</text>
+<path d="M135 122 L135 158" class="edgeD" marker-end="url(#gf-d)"/>
+<rect x="290" y="110" width="200" height="104" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="390" y="143" text-anchor="middle" class="lbl">Gate prompt</text>
+<text x="390" y="159" text-anchor="middle" class="cap">takes in open answers,</text>
+<text x="390" y="174" text-anchor="middle" class="cap">checks every criterion</text>
+<text x="390" y="189" text-anchor="middle" class="cap">against evidence</text>
+<path d="M240 208 L288 170" class="edge" marker-end="url(#gf-a)"/>
+<rect x="540" y="110" width="200" height="104" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="640" y="143" text-anchor="middle" class="lbl">Gate report</text>
+<text x="640" y="159" text-anchor="middle" class="cap">G&lt;N&gt;_&lt;stamp&gt;.gate.yaml</text>
+<text x="640" y="174" text-anchor="middle" class="cap">and .md · findings and</text>
+<text x="640" y="189" text-anchor="middle" class="cap">a recommendation</text>
+<path d="M490 162 L538 162" class="edge" marker-end="url(#gf-a)"/>
+<rect x="790" y="120" width="120" height="84" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="850" y="150.5" text-anchor="middle" class="lblw">You decide</text>
+<text x="850" y="166.5" text-anchor="middle" class="capw">gate buttons</text>
+<text x="850" y="181.5" text-anchor="middle" class="capw">or Decide…</text>
+<path d="M740 162 L788 162" class="edge" marker-end="url(#gf-a)"/>
+<rect x="960" y="40" width="140" height="92" rx="10" fill="#E6F5EC" stroke="#9ED3B3"/>
+<text x="1030" y="74.5" text-anchor="middle" class="lbl">Passed</text>
+<text x="1030" y="90.5" text-anchor="middle" class="cap">post-gate todos,</text>
+<text x="1030" y="105.5" text-anchor="middle" class="cap">then the next phase</text>
+<rect x="960" y="194" width="140" height="92" rx="10" fill="#FBEFF8" stroke="#E2B4D8"/>
+<text x="1030" y="228.5" text-anchor="middle" class="lbl">Failed</text>
+<text x="1030" y="244.5" text-anchor="middle" class="cap">back to the</text>
+<text x="1030" y="259.5" text-anchor="middle" class="cap">gate's onFail step</text>
+<path d="M910 150 L958 96" class="edgeG" marker-end="url(#gf-g)"/>
+<path d="M910 176 L958 230" class="edgeU" marker-end="url(#gf-u)"/>
+<path d="M1030 286 L1030 326 L390 326 L390 216" class="edgeU" marker-end="url(#gf-u)"/>
+<text x="710" y="318" text-anchor="middle" class="lu">rework, then only the failed criteria are checked again · three fails on one criterion escalate</text>
+</svg>

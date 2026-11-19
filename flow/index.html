@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The TomSpecs project flow - how a project runs through phases, steps and gates</title>
+<meta name="description" content="How a TomSpecs project actually runs: the tom_specs process with its phases, steps and step folders, review rounds inside the documents, gates run against checklists, Phase 4 in two passes, and change mode for running applications.">
+<meta name="theme-color" content="#0B0E17">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="The TomSpecs project flow">
+<meta property="og:description" content="How a TomSpecs project actually runs: phases, steps, review rounds, gates, Phase 4 in two passes, and change mode.">
+<meta property="og:image" content="https://tomspecs.dev/assets/logo.svg">
+<link rel="canonical" href="https://tomspecs.dev/flow/">
+</head>
+<body>
+<div class="preview"><div class="wrap">Preview - this site is being built. Pages and content will change.</div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>Tom<b>Specs</b></span></a>
+  <nav><a href="/">Home</a><a href="/method/">Method</a><a href="/flow/" aria-current="page">Flow</a><a href="/tooling/">Tooling</a><a href="/tools/">Packages</a><a href="/get-started/">Get started</a><a href="/docs/">Docs</a></nav>
+</div></header>
+<main>
+<section><div class="wrap prose">
+  <div class="eyebrow">The project flow</div>
+  <h1>How a project <em>actually runs</em></h1>
+  <p class="lead">The <a href="/method/">method</a> says what the phases and gates are. This page shows how a
+  project moves through them in practice: the <code>tom_specs</code> process that walks it step by step, the review
+  rounds inside the documents, the gates run against checklists, and the same process for a change to an
+  application that is already running.</p>
+  <p>The flow is not only written down; it is an executable process definition. A process engine knows the
+  position of every project, queues the prompt of the next step for an agent, waits for your review and takes
+  your decision at each gate. Tom UAM, the first project, has gone through Phases 1 and 2 this way and is in
+  Phase 3.</p>
+  <div class="toc">
+    <a href="#overview">The flow</a><a href="#blueprint">The expansion point</a><a href="#steps">Steps</a>
+    <a href="#reviews">Review rounds</a><a href="#quality">Quality loops</a><a href="#gates">Gates</a>
+    <a href="#codespecs">Phase 4</a><a href="#later">Phases 5-8</a><a href="#change">Change mode</a>
+    <a href="#roles">Roles</a><a href="#planned">Planned</a>
+  </div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <h2>Eight phases, eight gates - and change mode</h2>
+  <p class="section-lead">The creation path runs from the free-form idea to production; every arrow carries a gate.
+  A change to a running application is not a new project: it is a run of the same process in change mode, with a
+  Phase 0 in front and a Phase 8C at the end.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/flow-overview.svg" alt="The TomSpecs project flow: phases 1 to 8 with gates G1 to G8, and change mode with Phase 0, the affected phases and Phase 8C with gates G0 and G8C, leading to production." width="1120" height="620">
+    <figcaption>Every gate can fail and send the work back to its phase. A defect found later re-opens the phase it came from.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><div class="tag">ONE DEFINITION</div><h3>The <code>tom_specs</code> process</h3><p>Phases 0 to 8 and 8C, each with its steps, sub-steps and a gate, stored in <code>_ai/processes/tom_specs/</code>. Every step has a role and a prompt; repeatable steps loop until their condition holds.</p></div>
+    <div class="card"><div class="tag">RUNS</div><h3>One position per run</h3><p>A project can have several runs side by side - the initial development and a change, say - each with its own position, parameters, sessions and queue lane.</p></div>
+    <div class="card"><div class="tag">YOUR TURN</div><h3>Steps that are yours</h3><p>Reviews and gate decisions are user steps. The process stops there, shows the document, and moves on when you finish the round or decide.</p></div>
+  </div>
+</div></section>
+
+<section id="blueprint"><div class="wrap">
+  <h2>The Blueprint is the expansion point</h2>
+  <p class="section-lead">Phase 2 produces one document covering the whole system; Phase 3 expands defined regions of
+  it into twelve. The mapping is part of the object model and is checked by its validator, so Phase 3 is a bounded,
+  checkable task rather than "write twelve documents". A projection then routes every section to the code it feeds.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/sbp-expansion.svg" alt="The Solution Blueprint fans out through the section mapping into the twelve Phase-3 documents; the CodeSpecs Generation Projection routes every section to its code area." width="1120" height="450">
+  </figure>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <h2>Inside Phases 2 and 3: a fixed step plan</h2>
+  <p class="section-lead">Both specification phases run the same steps. Each step plans before it acts: it prepares
+  its files, files its own todos and queues them as one walk, and ends by showing you the result.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/phase-steps.svg" alt="The step plan: initial version, deepening, a repeated iteration of question rounds, a structural and requirements pass and a consistency round, final consistency and result, each with your review, then gate G2 or G3. Every step writes its step folder." width="1120" height="420">
+  </figure>
+  <div class="prose">
+  <p>The iteration repeats until no relevant question is left open; Tom UAM's Blueprint took three iterations
+  (<code>03_01_…</code> to <code>03_03_…</code>). Phase 3 runs the plan in three waves of documents in dependency
+  order, so a document is written only after what it builds on is settled. The step folders keep the document as
+  each step left it, together with that step's <code>answers.md</code> and review document, so every decision can be
+  traced to the round that made it.</p>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <h2>Review rounds happen inside the documents</h2>
+  <p class="section-lead">Questions, comments and proposed changes are written into the specification itself, where
+  the text gives them their context. You answer in the MD Browser; the agent applies, records and only then removes.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/review-round.svg" alt="A review round: annotate, answer in the MD Browser, finish the round, apply, record, remove. A team review runs as the subprocess team_document_review: prepare copies, members review, merge, consolidate, return to the step." width="1120" height="470">
+  </figure>
+  <div class="split">
+    <div class="prose">
+      <h3>The notation</h3>
+      <p>A question block names its topic, offers lettered options with the recommended one in bold, states a working
+      assumption, and leaves room for the answer. Comments carry their author and change time. Inline changes use
+      CriticMarkup - <code>{~~ 30 ~&gt; 5 ~~}</code>, <code>{++ added ++}</code>, <code>{-- removed --}</code> - and
+      are accepted or rejected one by one. All nine language runtimes read and write the same notation.</p>
+      <h3>Team rounds</h3>
+      <p>A review step can start the <code>team_document_review</code> subprocess: each member gets a copy, the copies
+      come back and are merged with authors, votes and individual answers, and where members changed a passage
+      differently a conflict block shows the alternatives for a decision.</p>
+    </div>
+    <pre>Sessions expire after 30 minutes of inactivity.
+&gt; ⬆️ **C-12** (Alexis): Too long for shared kiosk devices.
+&gt; **❓ BQ-90 — C-12 kiosk timeout:** a shorter
+&gt; timeout for kiosk devices only, or for every device?
+&gt; - **(a)** kiosk devices only, 5 minutes
+&gt; - (b) every device, 15 minutes
+&gt;
+&gt; *Recommendation:* (a).
+&gt; *Working assumption until answered:* (a).
+&gt;
+&gt; **Answer:** (a)</pre>
+  </div>
+</div></section>
+
+<section id="quality"><div class="wrap">
+  <h2>Quality inside a phase</h2>
+  <p class="section-lead">A gate checks a set of deliverables that should already be individually approved. Each
+  deliverable loops between a progress role and an independent quality role; each specification document moves from
+  Draft to Accepted.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/quality-loop.svg" alt="The per-deliverable loop between progress role, quality role and human review, and the document sequence Draft, Reviewed, Verified, Accepted with every failure returning to Draft." width="1120" height="400">
+  </figure>
+  <p class="section-lead">Producing a derived deliverable regularly reveals a gap in its basis. Then the process
+  goes back to the phase that owns the defect instead of working around it.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/reentry.svg" alt="Phase re-entry: a specification gap found during CodeSpecs work goes back to Phase 3, a CodeSpecs issue found during implementation back to Phase 4." width="1120" height="250">
+  </figure>
+</div></section>
+
+<section id="gates"><div class="wrap">
+  <h2>Gates run against checklists</h2>
+  <p class="section-lead">Every gate - G0 to G8 and G8C - has a generic checklist that a project copies and adapts.
+  The gate step takes in what you answered since the last step, checks each criterion against evidence, writes a
+  report with a recommendation, and shows it to you with the decision buttons.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/gate-flow.svg" alt="Generic checklist, project checklist, gate prompt, gate report, your decision; passed leads through post-gate todos to the next phase, failed goes back to the gate's onFail step." width="1120" height="360">
+  </figure>
+  <div class="prose">
+  <p>A project may add and narrow checklist items freely; removing one needs a recorded justification that the gate
+  report shows. Thresholds - coverage, performance, acceptable defects - come from the project's own quality plan
+  and architecture specification, not from the checklist. Reports are kept with the specification
+  (<code>quality/evidence/gates/</code>), so a gate result can be replayed against the criteria in force when it was
+  taken. The criteria of each gate are on the <a href="/method/#gates">method page</a>.</p>
+  </div>
+</div></section>
+
+<section id="codespecs"><div class="wrap">
+  <h2>Phase 4: two passes with a fixed boundary</h2>
+  <p class="section-lead">Phase 4 is neither a compiler pass nor free authoring. A gate at its start checks that the
+  specification can carry code at all; the extract generator copies, the authoring agent judges, and each generation
+  unit's mapper writes the code from the agent's IR.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/codespecs-passes.svg" alt="Phase 4: the specification, Stage A starting gate, Pass 1 extract, Stage B verdicts, Stage C todo tree; Pass 2 authoring agent writes the IR, mappers per generation unit write the code, standard emitters write OpenAPI and other standards, validation runs 47 checks." width="1120" height="560">
+  </figure>
+  <div class="grid">
+    <div class="card"><div class="tag">STAGE A</div><h3>A starting gate</h3><p>Complete against the schema, valid on the instance tier, every section routed, every required argument backed by a filled source. A specification with holes produces code with inventions; this gate stops it first.</p></div>
+    <div class="card"><div class="tag">PASS 1</div><h3>Extracts that only copy</h3><p>One extract per code area - 27 of them - holding every routed field verbatim with its source. The generator may copy and index; it may never summarise, rephrase or choose a name.</p></div>
+    <div class="card"><div class="tag">STAGE B</div><h3>Gaps become questions</h3><p>Per area: sufficient, not applicable, or insufficient - naming the section that should have carried the missing input. Each gap is a decision-needed todo that pauses the run until the specification answers it.</p></div>
+    <div class="card"><div class="tag">PASS 2</div><h3>The IR, then any stack</h3><p>The agent writes the IR in 31 steps, each from its own extracts. The mappers write a Dart trio by default, or TypeScript, Go, Java or C# units; 47 checks validate the result.</p></div>
+  </div>
+</div></section>
+
+<section id="later"><div class="wrap prose">
+  <h2>Phases 5 to 8</h2>
+  <p>The process defines their steps: a test plan and derivation by kind (acceptance, process, boundary,
+  authorization, data, integration) with a red baseline; implementation in build order with code and security
+  reviews; a test deployment run against the quality plan, documentation and sign-off; production configuration,
+  migration and rollback, hardening, the optional multi-tenant setup and the rollout. They run on general agent
+  work and the workspace's test and git tooling; no project has reached them yet, and they have no TomSpecs-specific
+  tools so far.</p>
+</div></section>
+
+<section id="change"><div class="wrap prose">
+  <h2>Change mode</h2>
+  <p>The first step of every run asks whether it is the initial development or a change. A change gets an id that
+  names its branch (<code>change/&lt;id&gt;</code>), its folder and its commits, and runs:</p>
+  <table>
+    <tr><th>Phase</th><th>In change mode</th></tr>
+    <tr><td>0</td><td>The intended effect and its exclusions; an impact walk over every section, code area, test and code unit with a verdict and the effort; the principles the change touches. You accept the impact at G0.</td></tr>
+    <tr><td>1-3</td><td>The existing documents are updated - only the impact set, wave by wave through the traceability of the model. Every review shows the last round's marks and a read-only copy against the commit the change started from.</td></tr>
+    <tr><td>4</td><td>The CodeSpecs and IR delta, computed by section token.</td></tr>
+    <tr><td>5-6</td><td>Against a frozen test baseline; tests the change makes false are marked expected to fail, then inverted.</td></tr>
+    <tr><td>8C</td><td>The full regression against the baseline, and a tested pull request. G8C checks that nothing outside the impact set changed.</td></tr>
+  </table>
+</div></section>
+
+<section id="roles"><div class="wrap prose">
+  <h2>Roles</h2>
+  <p>Every agent step names its role, and the role's instructions travel with the prompt. A progress role and an
+  independent quality role work each phase as separate agents - one agent checking its own work is not independent
+  verification. The roles defined today:</p>
+  <table>
+    <tr><th>Role</th><th>Works on</th></tr>
+    <tr><td>spec_author</td><td>The Project Idea, the Blueprint and the Phase-3 documents</td></tr>
+    <tr><td>spec_quality_manager</td><td>Review and consistency of the specification, the gates of Phases 1 to 3</td></tr>
+    <tr><td>codespecs_designer</td><td>Phase 4: the starting gate, extraction, the verdicts per area, the todo tree and the authoring</td></tr>
+    <tr><td>codespecs_quality_manager</td><td>The Phase-4 gates and validation</td></tr>
+    <tr><td>test_manager</td><td>Test plan, derivation and baselines of Phase 5, acceptance runs</td></tr>
+    <tr><td>senior_developer, code_reviewer</td><td>Implementation and its code review</td></tr>
+    <tr><td>security_specialist</td><td>Security review from Phase 3 on, and the security gate items</td></tr>
+    <tr><td>release_engineer</td><td>The test deployment of Phase 7 and the production release of Phase 8</td></tr>
+    <tr><td>change_analyst</td><td>Phase 0: intent, impact walk and effort of a change</td></tr>
+  </table>
+  <p>The people stay where the decisions are: the business answers questions and accepts at G2, G3 and G7, engineers
+  decide G4 to G6, operations G8.</p>
+</div></section>
+
+<section id="planned"><div class="wrap prose">
+  <h2>Planned</h2>
+  <ul>
+    <li>A status board per specification: every document with its open questions, rounds and gate results.</li>
+    <li>A quality dashboard and trend reports from the evidence kept at the gates.</li>
+    <li>TomSpecs tools for Phases 5 to 8, starting with the impact walk and expected-to-fail tests for changes.</li>
+  </ul>
+  <p>The full process definition, with every gate's criteria, the issue workflow and the upgrade cycle, is
+  <a href="https://github.com/al-the-bear/tom_ai_build/blob/main/tom_specs_model/doc/tom_specs_project_flow.md">the TomSpecs project flow</a>.</p>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span>TomSpecs - part of the Tom framework. See also <a href="https://enterprise-flutter.dev/">enterprise-flutter.dev</a>.</span>
+  <span><a href="https://github.com/al-the-bear/tom_ai_build">GitHub</a> · <a href="/impressum/">Impressum</a></span>
+</div></footer>
+</body>
+</html>

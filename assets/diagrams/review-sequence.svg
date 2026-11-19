@@ -1,0 +1,73 @@
+<svg viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="A review step as it runs today">
+<title>A review step as it runs today</title>
+<desc>You press Proceed in the PROCESS view; the step prompt is queued with a process-move marker; the agent, in the run's session, writes the document and its questions and the step folder through the spec tools, then opens the document in the MD Browser with Finish review round. You answer, comment, accept or reject marks and finish the round; the process moves on and the next step's prompt is queued.</desc>
+<defs>
+  <marker id="sq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="sq-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="sq-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="sq-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="sq-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="520" rx="22" fill="#F4F8FB"/>
+<rect x="24" y="24" width="152" height="40" rx="10" fill="#E6F5EC" stroke="#9ED3B3"/>
+<text x="100" y="47.5" text-anchor="middle" class="lbl">You</text>
+<path d="M100 64 L100 500" class="life"/>
+<rect x="204" y="24" width="152" height="40" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="280" y="47.5" text-anchor="middle" class="lbl">PROCESS view</text>
+<path d="M280 64 L280 500" class="life"/>
+<rect x="384" y="24" width="152" height="40" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="460" y="47.5" text-anchor="middle" class="lbl">Queue</text>
+<path d="M460 64 L460 500" class="life"/>
+<rect x="564" y="24" width="152" height="40" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="640" y="47.5" text-anchor="middle" class="lblw">Agent</text>
+<path d="M640 64 L640 500" class="life"/>
+<rect x="744" y="24" width="152" height="40" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="820" y="47.5" text-anchor="middle" class="mono">tomAi_spec* tools</text>
+<path d="M820 64 L820 500" class="life"/>
+<rect x="924" y="24" width="152" height="40" rx="10" fill="#FFFFFF" stroke="#BFD9EA"/>
+<text x="1000" y="47.5" text-anchor="middle" class="lbl">MD Browser</text>
+<path d="M1000 64 L1000 500" class="life"/>
+<path d="M104 104 L276 104" class="edge" marker-end="url(#sq-a)"/>
+<text x="190" y="97" text-anchor="middle" class="msg">Proceed</text>
+<path d="M284 140 L456 140" class="edge" marker-end="url(#sq-a)"/>
+<text x="370" y="133" text-anchor="middle" class="msg">step prompt + process-move marker</text>
+<path d="M464 176 L636 176" class="edge" marker-end="url(#sq-a)"/>
+<text x="550" y="169" text-anchor="middle" class="msg">the prompt, in the run's session</text>
+<path d="M644 212 L816 212" class="edge" marker-end="url(#sq-a)"/>
+<text x="730" y="205" text-anchor="middle" class="msg">write the document, add questions</text>
+<path d="M644 248 L816 248" class="edge" marker-end="url(#sq-a)"/>
+<text x="730" y="241" text-anchor="middle" class="msg">write the step folder: answers.md, review</text>
+<path d="M644 284 L996 284" class="edgeC" marker-end="url(#sq-c)"/>
+<text x="820" y="277" text-anchor="middle" class="msg">askInMdBrowser · Finish review round</text>
+<path d="M996 320 L104 320" class="edge" marker-end="url(#sq-a)"/>
+<text x="550" y="313" text-anchor="middle" class="msg">questions, comments, marks</text>
+<path d="M104 356 L996 356" class="edge" marker-end="url(#sq-a)"/>
+<text x="550" y="349" text-anchor="middle" class="msg">answers, comments, accept or reject</text>
+<path d="M104 392 L996 392" class="edgeC" marker-end="url(#sq-c)"/>
+<text x="550" y="385" text-anchor="middle" class="msg">Finish review round</text>
+<path d="M996 428 L284 428" class="edgeC" marker-end="url(#sq-c)"/>
+<text x="640" y="421" text-anchor="middle" class="msg">step confirmed · the process moves on</text>
+<path d="M284 464 L456 464" class="edge" marker-end="url(#sq-a)"/>
+<text x="370" y="457" text-anchor="middle" class="msg">the next step's prompt</text>
+</svg>

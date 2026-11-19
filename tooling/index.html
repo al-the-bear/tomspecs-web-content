@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomSpecs tooling - the VS Code extension, the process engine and the code stack</title>
+<meta name="description" content="The tools a TomSpecs project is worked with today: the Tom AI VS Code extension with its MD Browser, process engine, queue, agents and 231 tools, the tomspecs binary, and the code stack in nine languages.">
+<meta name="theme-color" content="#0B0E17">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="TomSpecs tooling">
+<meta property="og:description" content="The Tom AI VS Code extension, the process engine, the tomspecs binary and the code stack - what a TomSpecs project is worked with today.">
+<meta property="og:image" content="https://tomspecs.dev/assets/logo.svg">
+<link rel="canonical" href="https://tomspecs.dev/tooling/">
+</head>
+<body>
+<div class="preview"><div class="wrap">Preview - this site is being built. Pages and content will change.</div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt=""><span>Tom<b>Specs</b></span></a>
+  <nav><a href="/">Home</a><a href="/method/">Method</a><a href="/flow/">Flow</a><a href="/tooling/" aria-current="page">Tooling</a><a href="/tools/">Packages</a><a href="/get-started/">Get started</a><a href="/docs/">Docs</a></nav>
+</div></header>
+<main>
+<section><div class="wrap prose">
+  <div class="eyebrow">The tooling</div>
+  <h1>A workbench that <em>runs the process</em></h1>
+  <p class="lead">A TomSpecs project is worked with tools, not on paper. Today that is the Tom AI extension for
+  VS Code: it renders the documents for review, moves the project through its process, hands every step to an agent,
+  and gives the agents about sixty tools that read and write specifications through the model.</p>
+  <div class="toc">
+    <a href="#overview">Overview</a><a href="#mdbrowser">MD Browser</a><a href="#process">Process engine</a>
+    <a href="#agents">Queue and agents</a><a href="#tools">Spec tools</a><a href="#sequence">A review step</a>
+    <a href="#tomspecs">tomspecs</a><a href="#stack">Code stack</a><a href="#files">Files</a><a href="#planned">Planned</a>
+  </div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+  <h2>The setup today</h2>
+  <p class="section-lead">The extension carries the process up to Phase 4 with full tool support. Underneath it is the
+  TomSpecs code stack, reached through a vendored TypeScript runtime and a bundled binary; everything the tools
+  produce lives in files that travel with git.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/tooling-today.svg" alt="The VS Code extension with MD Browser, process engine, queue, sessions and agents, 231 tools and an MCP server; agents reach the tools through MCP; the spec tools use the SOM TypeScript runtime and the tomspecs binary from the TomSpecs code stack; project files and _ai state are kept in files." width="1120" height="590">
+  </figure>
+</div></section>
+
+<section id="mdbrowser"><div class="wrap">
+  <h2>The MD Browser: review where the text is</h2>
+  <p class="section-lead">The MD Browser renders a document - a specification rendition, a step's working file, a gate
+  report - and lets you work in it rather than in a side channel.</p>
+  <div class="grid five">
+    <div class="card"><div class="tag">QUESTIONS</div><h3>Answer in place</h3><p>Option buttons on every question block, the recommended option prefilled, navigation through the unanswered ones.</p></div>
+    <div class="card"><div class="tag">MARKS</div><h3>Accept or reject</h3><p>Inline changes one by one, with change times and a "changed since" filter; comment blocks written and edited where they belong.</p></div>
+    <div class="card"><div class="tag">ASSIST</div><h3>Grill me · Explain</h3><p>Ask an agent to challenge a question or explain it in detail; a proposed answer comes back for Accept, Edit or Discard.</p></div>
+    <div class="card"><div class="tag">TEAM REVIEW</div><h3>Consolidate a round</h3><p>A merged team review with its authors, votes, individual answers and conflict blocks, decided into a team answer.</p></div>
+    <div class="card"><div class="tag">PROCESS</div><h3>Buttons that move it</h3><p><b>Finish review round</b> confirms a review step and queues the next one; the gate buttons take a gate's decision in one click.</p></div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>The process engine and the PROCESS view</h2>
+  <p class="section-lead">The engine reads a process definition and keeps a project's position per run in a small YAML
+  file, so the position is the same on every machine. The PROCESS view shows where a run stands and moves it.</p>
+  <div class="split">
+    <div class="prose">
+      <ul>
+        <li><b>Proceed</b> queues the step's prompt and moves on once that prompt, and everything it queued, is done.</li>
+        <li><b>Decide…</b> takes the decision after a gate, at the end of a phase or a repeatable level: go on, repeat,
+        or after a failed gate go back to its <code>onFail</code> step - or to the start of the phase.</li>
+        <li><b>Decision steps</b> choose where the process goes next, from run parameters, by you, or judged by the
+        agent; phases can name their successors with conditions, so a process can branch and meet again.</li>
+        <li><b>Subprocesses and branches</b> stack on a step, with inputs and outputs handed back: a review step starts
+        <code>team_document_review</code> this way.</li>
+        <li><b>Runs</b> keep several positions per project, each with its own chat variables, sessions and queue lane;
+        reset a run or its process from the view.</li>
+        <li>The <b>process editor</b> and the <b>branching editor</b> edit definitions; every jump and decision is
+        written to a journal.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <h3>The four processes</h3>
+      <table>
+        <tr><th>Process</th><th>For</th></tr>
+        <tr><td>tom_specs</td><td>The project flow: initial development and change mode, Phases 0 to 8C, ten gates</td></tr>
+        <tr><td>team_document_review</td><td>A review round by a team, started from a review step</td></tr>
+        <tr><td>idea_to_todos</td><td>From an idea to todos filed in the projects it affects</td></tr>
+        <tr><td>process_design</td><td>Designing or revising a process - this one included</td></tr>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<section id="agents"><div class="wrap">
+  <h2>Queue, sessions and agents</h2>
+  <div class="grid five">
+    <div class="card"><div class="tag">QUEUE</div><h3>A lane per run</h3><p>Prompts are sent one lane per run, runs in parallel. A step queues walks over its todo groups; a todo that needs your decision holds the walk. Done notifications reach any project, run or session.</p></div>
+    <div class="card"><div class="tag">SESSIONS</div><h3>Conversations that last</h3><p>Continued, fresh per prompt, or fresh per iteration of a walk - each with its profile, its trails and its memory, so a later step can read what an earlier one did.</p></div>
+    <div class="card"><div class="tag">TRANSPORTS</div><h3>Five ways to an agent</h3><p>The Claude Agent SDK, the Anthropic API, Copilot, local models and VS Code's language models, all reaching the same tools through the extension's MCP server.</p></div>
+    <div class="card"><div class="tag">ASKING</div><h3>It waits for you</h3><p>Questions with choice buttons, documents with decision buttons, one open question per run in a "waiting for you" panel - and on Telegram, per project. A question waits as long as you need.</p></div>
+    <div class="card"><div class="tag">OVERVIEW</div><h3>Every run on the machine</h3><p>The RUNS view lists every run of every window with its position and what it waits for; a notification log keeps what agents and you did across windows.</p></div>
+  </div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <h2>Tools that work through the model</h2>
+  <p class="section-lead">The extension registers 231 tools; about sixty of them work on specifications. They read and
+  write a document through the SOM runtime, so a path that does not exist, a value of the wrong type or a stale file
+  is refused instead of written.</p>
+  <table>
+    <tr><th>Area</th><th>What the tools do</th></tr>
+    <tr><td>Reading</td><td>Outline, section, search with paged cursors, reflection of what the model allows at a path, rendering as Markdown</td></tr>
+    <tr><td>Editing</td><td>Content, form fields, headlines, list items and moves, code routing and generation units - single or as one atomic batch, optionally as marked changes for review</td></tr>
+    <tr><td>Review</td><td>Comments, questions, answers and proposed answers, deciding marks, removing what is applied, <code>answers.md</code> for a step folder</td></tr>
+    <tr><td>Team review</td><td>Create a round, track who returned, merge the copies, decide conflicts</td></tr>
+    <tr><td>Checks</td><td>Three-tier validation, required fields, question and feature registers, Project Idea coverage, the authorization cross-check, model coverage, answer import</td></tr>
+    <tr><td>CodeSpecs</td><td>Areas, routing, extracts, the Stage-A gate, verdicts, the todo tree, the context of an authoring step, mapping the IR, validation, tracing between code and specification, the status of a run and its runbooks</td></tr>
+    <tr><td>Process and todos</td><td>Move the process, suggest a subprocess, create and update todos, queue walks, send work to another project, ask the user</td></tr>
+  </table>
+</div></section>
+
+<section id="sequence"><div class="wrap">
+  <h2>A review step, end to end</h2>
+  <p class="section-lead">What happens between your Proceed and the next step - the same sequence for every review step
+  of Phases 1 to 3.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/review-sequence.svg" alt="Sequence: you press Proceed; the step prompt is queued; the agent writes the document, its questions and the step folder through the spec tools and opens it in the MD Browser; you answer and finish the round; the process moves on and queues the next step." width="1120" height="520">
+  </figure>
+</div></section>
+
+<section id="tomspecs"><div class="wrap prose">
+  <h2>One binary: <code>tomspecs</code></h2>
+  <p>Every command-line tool of the stack is a command of one binary, built on the framework's CLI base: validation and
+  the process checks (<code>:spec-*</code>), CodeSpecs (<code>:codespecs-*</code>), the IR (<code>:ir-map</code>,
+  <code>:ir-emit</code>), the generators and the documentation gates. Several commands run in one call and stop at
+  the first failure; every command runs in the binary's own process, and Dart formatting is linked in, so no SDK is
+  needed beside it. The processes, the scripts and the VS Code extension call these commands; the extension bundles
+  the binary for each platform.</p>
+  <pre><code>tomspecs :spec-validate my_blueprint.docspecs.yaml
+tomspecs :codespecs-validate --ir spec/irspecs
+tomspecs :ir-map --mapper dart-tom --ir spec/irspecs --out generated</code></pre>
+  <p class="note">The single binary is in the repository and ships with the extension; on pub.dev the current
+  <code>tom_specs_clitool</code> still carries the separate tools (see <a href="/get-started/">Get started</a>) until
+  the next release.</p>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <h2>The code stack under every tool</h2>
+  <p class="section-lead">Every tool reaches the same stack. The model is the single source; the runtimes are generated
+  from it in nine languages and held to one behaviour by a shared conformance corpus, so any tool in any language gets
+  the same answers. The packages are listed on the <a href="/tools/">packages page</a>.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/code-stack.svg" alt="tom_specs_core and tom_specs_model feed the SOM generator, which writes facades and runtimes for nine languages, held together by the conformance corpus; tomspecs, the VS Code extension, the editors and your own tools use them." width="1120" height="500">
+  </figure>
+  <div class="grid">
+    <div class="card"><div class="tag">EDITOR</div><h3><code>tom_specs_editor</code></h3><p>Model-driven authoring in Tom Forge: every field with its type and help, an agent that edits the model, undo and a change log. It is the authoring tool, not the review tool.</p></div>
+    <div class="card"><div class="tag">MARKDOWN</div><h3><code>tom_md_editor</code></h3><p>A Markdown editor with a review engine on the Dart runtime: marks accepted and rejected, comment blocks written in the same notation.</p></div>
+  </div>
+</div></section>
+
+<section id="files"><div class="wrap prose">
+  <h2>Everything is a file</h2>
+  <p>The tools share files, not memory. Documents are written through the runtimes with a revision check, so an edit
+  made against an older read is refused; the process state is written by one implementation only.</p>
+  <table>
+    <tr><th>What</th><th>Where</th></tr>
+    <tr><td>Documents</td><td><code>&lt;spec-root&gt;/…/*.docspecs.yaml</code> and their Markdown renditions, with the review annotations inside</td></tr>
+    <tr><td>Step folders</td><td><code>phase&lt;N&gt;_…/&lt;NN_step&gt;/</code> with <code>answers.md</code>, review documents, the document as the step left it</td></tr>
+    <tr><td>Team rounds</td><td>a round folder with <code>round.yaml</code>, the base, one copy per member and the merge</td></tr>
+    <tr><td>Gates</td><td><code>gates/G&lt;N&gt;.checklist.yaml</code> and the reports under <code>quality/evidence/gates/</code></td></tr>
+    <tr><td>Phase 4</td><td>the extracts and the gate record under <code>generated-doc/codespecs_extracts/</code>, the IR under <code>irspecs/</code></td></tr>
+    <tr><td>Process</td><td>definitions in <code>_ai/processes/</code>; the position per run in <code>process-state.&lt;project&gt;[.&lt;run&gt;].yaml</code></td></tr>
+    <tr><td>Work</td><td>todos, queue entries, sessions, trails and memory under <code>_ai/</code></td></tr>
+  </table>
+</div></section>
+
+<section id="planned"><div class="wrap prose">
+  <h2>Planned</h2>
+  <ul>
+    <li>The extension's engine becomes a <b>shared AI runtime</b>, one per project, that VS Code and other hosts attach to.</li>
+    <li><b>Webforge</b> - Tom Forge with a quest application per project - and <b>Webwork</b>, where reviewers who do not use VS Code review documents, on that runtime.</li>
+    <li>A <b>remote control</b> that shows and steers every runtime on every machine.</li>
+  </ul>
+  <p>The tooling's architecture, today and planned, is
+  <a href="https://github.com/al-the-bear/tom_ai_build/blob/main/tom_specs_model/doc/tom_specs_tooling.md">TomSpecs tooling</a>;
+  the extension's source is <a href="https://github.com/al-the-bear/tom_vscode">al-the-bear/tom_vscode</a>, not yet on
+  the Marketplace.</p>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span>TomSpecs - part of the Tom framework. See also <a href="https://enterprise-flutter.dev/">enterprise-flutter.dev</a>.</span>
+  <span><a href="https://github.com/al-the-bear/tom_ai_build">GitHub</a> · <a href="/impressum/">Impressum</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<svg viewBox="0 0 1120 450" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="The Solution Blueprint as the expansion point">
+<title>The Solution Blueprint as the expansion point</title>
+<desc>The Solution Blueprint covers the whole system at overview depth. Through the section mapping encoded in the model (@MapsTo, @DetailedIn) every Phase-3 document is derived from a defined region of it. The CodeSpecs Generation Projection routes every section to the code area it feeds.</desc>
+<defs>
+  <marker id="sx-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="sx-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="sx-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker><marker id="sx-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F8A5B"/></marker><marker id="sx-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B8D9C"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .h{font-size:15px;font-weight:700;fill:#0E2841}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .capw2{font-size:11.5px;fill:#DDF0FA}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monow{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .msg{font-size:11.5px;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lc{font-size:11.5px;font-weight:600;fill:#0F7FB0}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+    .edgeG{stroke:#1F8A5B;stroke-width:1.7;fill:none}
+    .edgeD{stroke:#7B8D9C;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    .life{stroke:#B7C6D3;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="450" rx="22" fill="#F4F8FB"/>
+<rect x="400" y="26" width="320" height="66" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="560" y="55" text-anchor="middle" class="lblw">SBP · Solution Blueprint</text>
+<text x="560" y="71" text-anchor="middle" class="capw">the whole system at overview depth · Phase 2</text>
+<rect x="30" y="132" width="1060" height="196" rx="14" fill="#FFF7ED" stroke="#F3D6BE"/>
+<text x="50" y="158" class="ttl">Phase 3 · twelve documents at specification depth</text>
+<rect x="43.0" y="176" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="125" y="201" text-anchor="middle" class="mono">CLA</text>
+<text x="125" y="217" text-anchor="middle" class="cap">Current landscape</text>
+<rect x="217.0" y="176" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="299" y="201" text-anchor="middle" class="mono">TOM</text>
+<text x="299" y="217" text-anchor="middle" class="cap">Target operating model</text>
+<rect x="391.0" y="176" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="473" y="201" text-anchor="middle" class="mono">IFM</text>
+<text x="473" y="217" text-anchor="middle" class="cap">Information model</text>
+<rect x="565.0" y="176" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="647" y="201" text-anchor="middle" class="mono">RSP</text>
+<text x="647" y="217" text-anchor="middle" class="cap">Requirements</text>
+<rect x="739.0" y="176" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="821" y="201" text-anchor="middle" class="mono">ISC</text>
+<text x="821" y="217" text-anchor="middle" class="cap">Interaction scenarios</text>
+<rect x="913.0" y="176" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="995" y="201" text-anchor="middle" class="mono">ATS</text>
+<text x="995" y="217" text-anchor="middle" class="cap">Architecture, technology</text>
+<rect x="43.0" y="246" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="125" y="271" text-anchor="middle" class="mono">IIS</text>
+<text x="125" y="287" text-anchor="middle" class="cap">Integration, interfaces</text>
+<rect x="217.0" y="246" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="299" y="271" text-anchor="middle" class="mono">SAS</text>
+<text x="299" y="287" text-anchor="middle" class="cap">Security and access</text>
+<rect x="391.0" y="246" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="473" y="271" text-anchor="middle" class="mono">XDS</text>
+<text x="473" y="287" text-anchor="middle" class="cap">Experience design</text>
+<rect x="565.0" y="246" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="647" y="271" text-anchor="middle" class="mono">QAP</text>
+<text x="647" y="287" text-anchor="middle" class="cap">Quality and acceptance</text>
+<rect x="739.0" y="246" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="821" y="271" text-anchor="middle" class="mono">DRM</text>
+<text x="821" y="287" text-anchor="middle" class="cap">Delivery roadmap</text>
+<rect x="913.0" y="246" width="164" height="58" rx="10" fill="#FFFFFF" stroke="#EBCBAE"/>
+<text x="995" y="271" text-anchor="middle" class="mono">TRP</text>
+<text x="995" y="287" text-anchor="middle" class="cap">Transition and rollout</text>
+<path d="M485.0 92 C460.0 112 125.0 104 125.0 130" class="edge" marker-end="url(#sx-a)"/>
+<path d="M515.0 92 C500.0 112 299.0 104 299.0 130" class="edge" marker-end="url(#sx-a)"/>
+<path d="M545.0 92 C540.0 112 473.0 104 473.0 130" class="edge" marker-end="url(#sx-a)"/>
+<path d="M575.0 92 C580.0 112 647.0 104 647.0 130" class="edge" marker-end="url(#sx-a)"/>
+<path d="M605.0 92 C620.0 112 821.0 104 821.0 130" class="edge" marker-end="url(#sx-a)"/>
+<path d="M635.0 92 C660.0 112 995.0 104 995.0 130" class="edge" marker-end="url(#sx-a)"/>
+<text x="40" y="50" class="note">section mapping in the model:</text>
+<text x="40" y="68" class="cap">@MapsTo · @DetailedIn, checked</text>
+<text x="40" y="84" class="cap">by the model validator</text>
+<rect x="30" y="360" width="1060" height="70" rx="14" fill="#F3ECF7" stroke="#DDC9E8"/>
+<text x="50" y="386" class="ttl">CGP · CodeSpecs Generation Projection</text>
+<text x="50" y="410" class="cap">written by nobody: routes every section to the code area it feeds (@CodeSpecKind) — the input of Phase 4</text>
+<path d="M560 328 L560 358" class="edgeD" marker-end="url(#sx-d)"/>
+</svg>
