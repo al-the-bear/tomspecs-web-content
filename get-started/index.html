@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started with TomSpecs - packages, samples, a first document</title>
-<meta name="description" content="Get started with TomSpecs: run the walkthrough sample, install the Dart packages from pub.dev, validate a specification document and write one in code.">
+<meta name="description" content="Get started with TomSpecs: run the walkthrough sample, install the tomspecs command-line tool, validate a specification document and a document set, and write a document in code.">
 <meta name="theme-color" content="#0B0E17">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <meta property="og:title" content="Get started with TomSpecs - packages, samples, a first document">
-<meta property="og:description" content="Get started with TomSpecs: run the walkthrough sample, install the Dart packages from pub.dev, validate a specification document and write one in code.">
+<meta property="og:description" content="Get started with TomSpecs: run the walkthrough sample, install the tomspecs command-line tool, validate a specification document and a document set, and write a document in code.">
 <meta property="og:image" content="https://tomspecs.dev/assets/logo.svg">
 <link rel="canonical" href="https://tomspecs.dev/get-started/">
 </head>
@@ -24,10 +24,10 @@
   <div class="eyebrow">Get started</div>
   <h1>See it work, then use it</h1>
   <p class="lead">The quickest way to understand TomSpecs is to watch one small project go from idea to code.
-  After that, the Dart packages on pub.dev let you validate, read and write specification documents in your own
-  project.</p>
+  After that, the <code>tomspecs</code> command-line tool checks and keeps your specification documents, and the
+  Dart packages on pub.dev read and write them in your own code.</p>
   <p>You need the <a href="https://dart.dev/get-dart">Dart SDK</a> 3.11 or newer and git.</p>
-  <div class="toc"><a href="#walkthrough">1 · The walkthrough</a><a href="#validate">2 · Validate a document</a><a href="#code">3 · Documents in code</a><a href="#samples">Samples</a><a href="#packages">Packages</a></div>
+  <div class="toc"><a href="#walkthrough">1 · The walkthrough</a><a href="#install">2 · Install tomspecs</a><a href="#validate">3 · Validate a document</a><a href="#set">4 · A document set</a><a href="#code">5 · Documents in code</a><a href="#samples">Samples</a><a href="#packages">Packages</a></div>
 </div></section>
 
 <section id="walkthrough"><div class="wrap prose">
@@ -43,29 +43,76 @@ dart run</code></pre>
   carry. Read its <a href="https://github.com/al-the-bear/tom_ai_build/blob/main/tom_specs_samples/full_lifecycle_walkthrough/README.md">README</a> beside the output.</p>
 </div></section>
 
+<section id="install"><div class="wrap prose">
+  <h2>2 · Install the <code>tomspecs</code> tool</h2>
+  <p>Every TomSpecs command-line tool is a command of one binary, <code>tomspecs</code>, in the package
+  <a href="https://pub.dev/packages/tom_specs_clitool">tom_specs_clitool</a>. Activate it once:</p>
+  <pre><code>dart pub global activate tom_specs_clitool
+dart pub global run tom_specs_clitool:tomspecs --version</code></pre>
+  <p>The package declares no executable of its own, so pub puts no <code>tomspecs</code> on your
+  <code>PATH</code>; an alias gives you the short name the rest of this page uses:</p>
+  <pre><code>alias tomspecs='dart pub global run tom_specs_clitool:tomspecs'</code></pre>
+  <p>A command is written with a leading colon, <code>tomspecs :&lt;command&gt;</code>. <code>tomspecs --help</code>
+  lists them all and <code>tomspecs :&lt;command&gt; --help</code> shows one command's options. Several commands may
+  run in one call; the first that fails ends the run with its exit code - 0 clean, 1 findings, 2 bad usage, 3 a
+  refused check.</p>
+  <table>
+    <tr><th>Commands</th><th>For</th></tr>
+    <tr><td>:spec-validate · :spec-render · :spec-readable</td><td>Check one document on its three tiers; write its Markdown rendition; write a readable rendition and merge an edited one back</td></tr>
+    <tr><td>:spec-sync-report · :spec-prefill · :spec-backfill · :spec-derive-fields · :spec-rename-id</td><td>A project's document set: check it, start a Phase-3 document from the Blueprint, carry values back, derive the derived places, rename an id everywhere</td></tr>
+    <tr><td>:spec-answers · :spec-import-answers · :spec-accept-marks</td><td>Review rounds: collect the answers, import answers typed into a rendition, accept the change marks</td></tr>
+    <tr><td>:spec-required-fields · :spec-coverage · :spec-blueprint-coverage · …</td><td>The process checks of the gates</td></tr>
+    <tr><td>:codespecs-* · :ir-*</td><td>Phase 4: validate CodeSpecs or their IR, write code from the IR, emit standards</td></tr>
+  </table>
+  <p>The full command table, with every option, is in the package's
+  <a href="https://github.com/al-the-bear/tom_ai_build/blob/main/tom_specs_clitool/README.md">README</a>.</p>
+</div></section>
+
 <section id="validate"><div class="wrap prose">
-  <h2>2 · Validate a specification document</h2>
-  <p>Add the packages to a Dart project - the runtime and the generated model for reading and writing documents,
-  the CLI tools as a dev dependency:</p>
-  <pre><code>dart pub add tom_som_dart_v0 tom_som_dart_runtime dev:tom_specs_clitool</code></pre>
-  <p>Then check a document on all three tiers - it decodes against the model, it is complete against its DocSpecs
-  schema, its values and references are valid. The tool takes a <code>*.docspecs.yaml</code> or a rendered
-  <code>*.md</code> of any of the fourteen document types and detects which one it is:</p>
-  <pre><code>dart run tom_specs_clitool:validate_spec my_blueprint.docspecs.yaml</code></pre>
-  <pre>validate_spec my_blueprint.docspecs.yaml — root D00SolutionBlueprint (SBP), schema solution-blueprint
+  <h2>3 · Validate a specification document</h2>
+  <p>A TomSpecs document is stored as <code>&lt;name&gt;.tomspecs.yaml</code>; its Markdown rendition is
+  <code>&lt;name&gt;.tomspecs.md</code>, and a readable rendition, for reading and editing outside the tools, is
+  <code>&lt;name&gt;.readable.md</code>. <code>:spec-validate</code> checks a document on all three tiers - it decodes
+  against the model, it is complete against its DocSpecs schema, its values and references are valid. It takes a
+  <code>*.tomspecs.yaml</code> or a <code>*.tomspecs.md</code> of any of the fourteen document types and detects which
+  one it is:</p>
+  <pre><code>tomspecs :spec-validate my_blueprint.tomspecs.yaml</code></pre>
+  <pre>spec-validate my_blueprint.tomspecs.yaml — root D00SolutionBlueprint (SBP), schema solution-blueprint
 decode   0 finding(s)
 schema   0 finding(s)
 instance 0 finding(s)
-validate_spec: all three tiers clean</pre>
-  <p>No document of your own yet? The <a href="https://github.com/al-the-bear/tom_ai_build/blob/main/tom_som_dart_v0/documents/meridian_order_management.docspecs.yaml">Meridian Order Management Blueprint</a>
-  is a complete example to validate, read and change. Exit code 0 means clean, 1 findings, 2 bad usage;
-  <code>--json</code> writes a machine-readable report, <code>--markdown-out</code> the Markdown rendition.</p>
+spec-validate: all three tiers clean</pre>
+  <p>No document of your own yet? The <a href="https://github.com/al-the-bear/tom_ai_build/blob/main/tom_som_dart_v0/documents/meridian_order_management.tomspecs.yaml">Meridian Order Management Blueprint</a>
+  is a complete example to validate, read and change. <code>--json</code> writes a machine-readable report,
+  <code>--markdown-out</code> the Markdown rendition. To write the renditions:</p>
+  <pre><code>tomspecs :spec-render my_blueprint.tomspecs.yaml my_blueprint.tomspecs.md
+tomspecs :spec-readable my_blueprint.tomspecs.yaml my_blueprint.readable.md -drop:comments</code></pre>
+</div></section>
+
+<section id="set"><div class="wrap prose">
+  <h2>4 · Keep a document set consistent</h2>
+  <p>A project's Blueprint and its Phase-3 documents form a set: the Blueprint holds at overview depth what the
+  detailed documents hold in full. Five commands work on the set at once - give them the documents, a fragment of
+  one root counts as part of it:</p>
+  <table>
+    <tr><th>Command</th><th>Does</th></tr>
+    <tr><td>:spec-sync-report</td><td>Validates the set against itself, pair by pair, and each document on its own; writes nothing</td></tr>
+    <tr><td>:spec-prefill</td><td>Starts a Phase-3 document of <code>--root</code> from the Blueprint, as <code>--target</code>; a pair that holds a value is skipped</td></tr>
+    <tr><td>:spec-backfill</td><td>Carries the Phase-3 documents' values into the Blueprint; a set still holding review marks is refused</td></tr>
+    <tr><td>:spec-derive-fields</td><td>Derives one document's derived places - as review marks, or plain with <code>--unmarked</code></td></tr>
+    <tr><td>:spec-rename-id</td><td>Renames a section id <code>--from</code> one <code>--to</code> another in every document; refused when the new id exists</td></tr>
+  </table>
+  <pre><code>tomspecs :spec-sync-report my_blueprint.tomspecs.yaml my_requirements.tomspecs.yaml</code></pre>
+  <p>The writing commands never leave a half-written document: the new version is staged first and only then copied
+  over the document and its rendition, and only the places a command derives or carries change. Each takes
+  <code>--dry-run</code> and <code>--json</code>.</p>
 </div></section>
 
 <section id="code"><div class="wrap prose">
-  <h2>3 · Write a document in code</h2>
+  <h2>5 · Write a document in code</h2>
   <p>A document is a sparse tree addressed by section-id paths. This writes two values into a Solution Blueprint and
-  serializes it to the YAML form the validator reads:</p>
+  serializes it to the YAML form of a <code>*.tomspecs.yaml</code> file. Add the packages first:</p>
+  <pre><code>dart pub add tom_som_dart_v0 tom_som_dart_runtime</code></pre>
   <pre><code>import 'package:tom_som_dart_runtime/tom_som_dart_runtime.dart';
 import 'package:tom_som_dart_v0/tom_som_dart_v0.dart';
 
@@ -78,7 +125,7 @@ void main() {
   doc.setContent('$item/content', 'Average order turnaround: 4.2 days.');
 
   print(SpecDocumentYaml.encode(
-      document: doc, tree: d00SolutionBlueprintMetaTree, modelVersion: '1.0'));
+      document: doc, tree: d00SolutionBlueprintMetaTree, modelVersion: '1.13.3'));
 }</code></pre>
   <p>The same document can be written through the generated typed classes, with named getters and setters instead
   of paths, and inspected through the model's metadata. The package's
@@ -107,7 +154,7 @@ void main() {
     <tr><th>Package</th><th>What it is</th></tr>
     <tr><td><a href="https://pub.dev/packages/tom_som_dart_v0">tom_som_dart_v0</a></td><td>The generated Dart facade of the model: typed classes for all fourteen document types, the metadata tree, the DocSpecs schemas</td></tr>
     <tr><td><a href="https://pub.dev/packages/tom_som_dart_runtime">tom_som_dart_runtime</a></td><td>Documents, YAML and Markdown serialization, validation, review annotations, CodeSpecs extraction</td></tr>
-    <tr><td><a href="https://pub.dev/packages/tom_specs_clitool">tom_specs_clitool</a></td><td><code>validate_spec</code>, <code>extract_answers</code>, <code>validate_codespecs</code>, <code>generate_registry_tests</code> and the model tools</td></tr>
+    <tr><td><a href="https://pub.dev/packages/tom_specs_clitool">tom_specs_clitool</a></td><td>The <code>tomspecs</code> binary: validation, renditions, the document set, review rounds, the process checks, CodeSpecs and IR Specs, the generators and gates</td></tr>
     <tr><td><a href="https://pub.dev/packages/tom_specs_model">tom_specs_model</a></td><td>The specification object model and its reference documentation</td></tr>
     <tr><td><a href="https://pub.dev/packages/tom_specs_core">tom_specs_core</a></td><td>The annotations the model is built from</td></tr>
     <tr><td><a href="https://pub.dev/packages/tom_code_specs">tom_code_specs</a></td><td>The CodeSpecs annotation family and the back-link annotation</td></tr>

@@ -134,12 +134,11 @@
   the first failure; every command runs in the binary's own process, and Dart formatting is linked in, so no SDK is
   needed beside it. The processes, the scripts and the VS Code extension call these commands; the extension bundles
   the binary for each platform.</p>
-  <pre><code>tomspecs :spec-validate my_blueprint.docspecs.yaml
+  <pre><code>tomspecs :spec-validate my_blueprint.tomspecs.yaml
 tomspecs :codespecs-validate --ir spec/irspecs
 tomspecs :ir-map --mapper dart-tom --ir spec/irspecs --out generated</code></pre>
-  <p class="note">The single binary is in the repository and ships with the extension; on pub.dev the current
-  <code>tom_specs_clitool</code> still carries the separate tools (see <a href="/get-started/">Get started</a>) until
-  the next release.</p>
+  <p class="note">The binary ships with the extension and is on pub.dev in <code>tom_specs_clitool</code>; how to
+  install it is on <a href="/get-started/#install">Get started</a>.</p>
 </div></section>
 
 <section id="stack"><div class="wrap">
@@ -162,7 +161,7 @@ tomspecs :ir-map --mapper dart-tom --ir spec/irspecs --out generated</code></pre
   made against an older read is refused; the process state is written by one implementation only.</p>
   <table>
     <tr><th>What</th><th>Where</th></tr>
-    <tr><td>Documents</td><td><code>&lt;spec-root&gt;/…/*.docspecs.yaml</code> and their Markdown renditions, with the review annotations inside</td></tr>
+    <tr><td>Documents</td><td><code>&lt;spec-root&gt;/…/*.tomspecs.yaml</code>, their renditions <code>*.tomspecs.md</code> and readable renditions <code>*.readable.md</code>, with the review annotations inside</td></tr>
     <tr><td>Step folders</td><td><code>phase&lt;N&gt;_…/&lt;NN_step&gt;/</code> with <code>answers.md</code>, review documents, the document as the step left it</td></tr>
     <tr><td>Team rounds</td><td>a round folder with <code>round.yaml</code>, the base, one copy per member and the merge</td></tr>
     <tr><td>Gates</td><td><code>gates/G&lt;N&gt;.checklist.yaml</code> and the reports under <code>quality/evidence/gates/</code></td></tr>

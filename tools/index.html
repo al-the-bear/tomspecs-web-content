@@ -41,7 +41,7 @@
       <ul><li><code>tom_doc_specs</code> - schemas and validation</li><li><code>tom_doc_scanner</code> - the Markdown parser</li></ul></div>
     <div class="card"><div class="tag">CLI</div><h3>One binary: <code>tomspecs</code></h3>
       <p>Every command-line tool as a command: <code>:spec-validate</code> checks any project's document on three tiers - it decodes against the model, meets its DocSpecs schema, and holds valid values and resolving references; <code>:spec-*</code> run the process checks; <code>:codespecs-*</code> and <code>:ir-*</code> carry Phase 4; the generators and documentation gates complete it.</p>
-      <ul><li><code>tom_specs_clitool</code> - on pub.dev with the separate tools until the next release</li></ul></div>
+      <ul><li><code>tom_specs_clitool</code> on pub.dev - <a href="/get-started/#install">install it</a></li></ul></div>
     <div class="card"><div class="tag">CODESPECS</div><h3>Specifications to code</h3>
       <p>The <code>Cs*</code> annotation family that marks a CodeSpec, the back-link annotation that cites its source sections, and the few classes Tom Core does not yet provide. The extract generator - in every runtime - routes each section to its code area; <code>tomspecs :codespecs-validate</code> runs the derivation contract's 47 checks over the IR or a generated project trio, and IR Specs map the IR to a Dart trio or to TypeScript, Go, Java and C# units.</p>
       <ul><li><code>tom_code_specs</code>, <code>tom_core_codespecs</code></li><li>IR Specs and validation in <code>tom_specs_clitool</code></li></ul></div>
