@@ -13,4 +13,7 @@ published on pub.dev, and the get-started commands were run against the publishe
 itself belongs to the **tomspecs_web** quest, which will replace them, likely with a
 generated site published into this repository the way `enterprise-web-content` is.
 
+`_diagram_src/` holds the generators of the diagrams that are generated rather than drawn by hand
+(`small_change.py`, run from the repository root; `export_png.sh` renders PNGs of them for articles).
+
 GitHub Actions is off for this repository (no CI on al-the-bear repositories).
