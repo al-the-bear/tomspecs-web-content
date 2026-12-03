@@ -1,0 +1,83 @@
+<svg viewBox="0 0 1120 446" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="The short path step by step">
+<title>The short path step by step</title>
+<desc>Phase S1: 00 Start the Change, 01 Intent and Impact with your review, gate GS1. Phase S2: 02 Update the Specification with your review, 03 Delta, Tests and Implementation (only when the project has code), 04 Close the Change with your review, gate GS2, and the pull request. Everything lives in one change folder.</desc>
+<defs>
+  <marker id="ss-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#41576C"/></marker><marker id="ss-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F7FB0"/></marker><marker id="ss-u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A02B93"/></marker>
+  <style>
+    .ttl{font-size:13.5px;font-weight:700;fill:#0E2841;letter-spacing:.04em;text-transform:uppercase}
+    .lbl{font-size:13px;font-weight:600;fill:#0E2841}
+    .lblw{font-size:13px;font-weight:700;fill:#fff}
+    .cap{font-size:11.5px;fill:#41576C}
+    .capw{font-size:11.5px;fill:#B9CCDC}
+    .mono{font-size:12px;font-weight:700;fill:#0E2841;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .monoc{font-size:12px;font-weight:600;fill:#41576C;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .note{font-size:11.5px;font-weight:600;fill:#0E2841}
+    .muted{font-size:12px;font-weight:600;fill:#7B8D9C;font-style:italic}
+    .lu{font-size:11.5px;font-weight:600;fill:#A02B93}
+    .lg{font-size:11.5px;font-weight:600;fill:#1F8A5B}
+    .gate{font-size:12px;font-weight:700;fill:#fff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .edge{stroke:#41576C;stroke-width:1.6;fill:none}
+    .edgeC{stroke:#0F7FB0;stroke-width:1.8;fill:none}
+    .edgeU{stroke:#A02B93;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+  </style>
+</defs>
+
+<rect x="0" y="0" width="1120" height="446" rx="22" fill="#F4F8FB"/>
+<rect x="16" y="20" width="356" height="252" rx="14" fill="#EDF7F1" stroke="#C8E4D2"/>
+<text x="36" y="46" class="ttl">S1 · Intent and Impact</text>
+<rect x="30" y="96" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="86.0" y="140.0" text-anchor="middle" class="lbl">00 Start</text>
+<text x="86.0" y="157.0" text-anchor="middle" class="cap">change id, branch,</text>
+<text x="86.0" y="172.5" text-anchor="middle" class="cap">folder, base commit</text>
+<rect x="166" y="96" width="192" height="112" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="262.0" y="132.0" text-anchor="middle" class="lbl">01 Intent and Impact</text>
+<text x="262.0" y="149.0" text-anchor="middle" class="cap">effect and exclusions,</text>
+<text x="262.0" y="164.5" text-anchor="middle" class="cap">impact walk, effort,</text>
+<text x="262.0" y="180.0" text-anchor="middle" class="cap">size check</text>
+<path d="M142 152 L164 152" class="edge" marker-end="url(#ss-a)"/>
+<path d="M310 96 C310 62 214 62 214 94" class="edgeU" marker-end="url(#ss-u)"/>
+<text x="262" y="58" text-anchor="middle" class="lu">again with your answers</text>
+<rect x="220.3" y="220" width="83.4" height="20" rx="10" fill="#E6F5EC" stroke="#9ED3B3"/>
+<text x="262" y="234" text-anchor="middle" class="note">your review</text>
+<path d="M358 152 L404 152" class="edgeC" marker-end="url(#ss-c)"/>
+<rect x="367.0" y="141" width="38" height="22" rx="11" fill="#0F7FB0"/>
+<text x="386" y="156.5" text-anchor="middle" class="gate">GS1</text>
+<rect x="412" y="20" width="692" height="252" rx="14" fill="#EDF7F1" stroke="#C8E4D2"/>
+<text x="432" y="46" class="ttl">S2 · Update, Implementation and Close</text>
+<rect x="426" y="96" width="150" height="112" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="501.0" y="132.0" text-anchor="middle" class="lbl">02 Update</text>
+<text x="501.0" y="149.0" text-anchor="middle" class="cap">the Project Idea, the</text>
+<text x="501.0" y="164.5" text-anchor="middle" class="cap">Blueprint, Phase 3:</text>
+<text x="501.0" y="180.0" text-anchor="middle" class="cap">one walk, no waves</text>
+<rect x="598" y="96" width="150" height="112" rx="10" fill="#FFFFFF" stroke="#AFD8BF" stroke-dasharray="6 4"/>
+<text x="673.0" y="132.0" text-anchor="middle" class="lbl">03 Delta and Code</text>
+<text x="673.0" y="149.0" text-anchor="middle" class="cap">CodeSpecs and IR delta,</text>
+<text x="673.0" y="164.5" text-anchor="middle" class="cap">tests marked, code,</text>
+<text x="673.0" y="180.0" text-anchor="middle" class="cap">suites run</text>
+<rect x="770" y="96" width="150" height="112" rx="10" fill="#FFFFFF" stroke="#AFD8BF"/>
+<text x="845.0" y="132.0" text-anchor="middle" class="lbl">04 Close</text>
+<text x="845.0" y="149.0" text-anchor="middle" class="cap">regression, final</text>
+<text x="845.0" y="164.5" text-anchor="middle" class="cap">documents, change</text>
+<text x="845.0" y="180.0" text-anchor="middle" class="cap">summary</text>
+<path d="M576 152 L596 152" class="edge" marker-end="url(#ss-a)"/>
+<path d="M748 152 L768 152" class="edge" marker-end="url(#ss-a)"/>
+<path d="M920 152 L976 152" class="edgeC" marker-end="url(#ss-c)"/>
+<rect x="929.0" y="141" width="38" height="22" rx="11" fill="#0F7FB0"/>
+<text x="948" y="156.5" text-anchor="middle" class="gate">GS2</text>
+<rect x="978" y="96" width="112" height="112" rx="10" fill="#0E2841" stroke="#0E2841"/>
+<text x="1034.0" y="132.0" text-anchor="middle" class="lblw">Pull request</text>
+<text x="1034.0" y="149.0" text-anchor="middle" class="capw">post-gate:</text>
+<text x="1034.0" y="164.5" text-anchor="middle" class="capw">tested, recorded,</text>
+<text x="1034.0" y="180.0" text-anchor="middle" class="capw">not merged</text>
+<rect x="459.3" y="220" width="83.4" height="20" rx="10" fill="#E6F5EC" stroke="#9ED3B3"/>
+<text x="501" y="234" text-anchor="middle" class="note">your review</text>
+<text x="673" y="234" text-anchor="middle" class="muted">only with code</text>
+<rect x="761.7" y="220" width="166.60000000000002" height="20" rx="10" fill="#E6F5EC" stroke="#9ED3B3"/>
+<text x="845" y="234" text-anchor="middle" class="note">your review = acceptance</text>
+<rect x="16" y="290" width="1088" height="136" rx="14" fill="#EEF2F6" stroke="#D7E1EA"/>
+<text x="36" y="316" class="ttl">One change folder · the full change mode can take it over at any time</text>
+<text x="36" y="340" class="mono">&lt;spec-root&gt;/changes/chg3_alcm-user-birthdate/</text>
+<text x="36" y="362" class="monoc">  change_intend.md   impact_evaluation.md  (§ Impact set, § Size check)   change_summary.md</text>
+<text x="36" y="384" class="monoc">  00_Change Intent and Impact/02_Impact/01_Walk/   S2_Update/   S3_Implementation/   S4_Close/   gates/</text>
+<text x="36" y="408" class="cap">branch change/&lt;id&gt; · base commit · changeId in every revision entry · one change at a time per project</text>
+</svg>

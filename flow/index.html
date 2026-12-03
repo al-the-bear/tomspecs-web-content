@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The TomSpecs project flow - how a project runs through phases, steps and gates</title>
-<meta name="description" content="How a TomSpecs project actually runs: the tom_specs process with its phases, steps and step folders, review rounds inside the documents, gates run against checklists, Phase 4 in two passes, and change mode for running applications.">
+<meta name="description" content="How a TomSpecs project actually runs: the tom_specs process with its phases, steps and step folders, review rounds inside the documents, gates run against checklists, Phase 4 in two passes, and change mode for running applications, with a short path for small changes.">
 <meta name="theme-color" content="#0B0E17">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
@@ -34,7 +34,7 @@
   <div class="toc">
     <a href="#overview">The flow</a><a href="#blueprint">The expansion point</a><a href="#steps">Steps</a>
     <a href="#reviews">Review rounds</a><a href="#quality">Quality loops</a><a href="#gates">Gates</a>
-    <a href="#codespecs">Phase 4</a><a href="#later">Phases 5-8</a><a href="#change">Change mode</a>
+    <a href="#codespecs">Phase 4</a><a href="#later">Phases 5-8</a><a href="#change">Change mode</a><a href="#small-change">Small changes</a>
     <a href="#roles">Roles</a><a href="#planned">Planned</a>
   </div>
 </div></section>
@@ -186,6 +186,48 @@
   </table>
 </div></section>
 
+
+<section id="small-change"><div class="wrap">
+  <h2>Small changes take the short path</h2>
+  <p class="section-lead">Most changes to a running application are small: a requirement reworded, one more field, a
+  screen's text. In change mode they would pay for about nine gates and a dozen reviews. The process
+  <code>tom_specs_small_change</code> runs them in two phases, with two gates and three reviews, and keeps everything
+  that makes a change safe. You decide which path a change takes; a change that turns out too large continues in the
+  full change mode, nothing lost.</p>
+  <figure class="diagram">
+    <img src="/assets/diagrams/small-change-paths.svg" alt="The full change mode runs Phase 0, the specification phases 1 to 3, the code phases 4 to 6, acceptance and Phase 8C with gates G0 to G8C. The short path runs Phase S1 with gate GS1 and Phase S2 with gate GS2. Both end with a tested pull request; a change too large for the short path continues in the full change mode." width="1120" height="486">
+    <figcaption>Both paths end with the same tested pull request; the release process merges it.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><div class="tag">S1 · GS1</div><h3>Intent and impact in one step</h3><p>The change is created as in change mode - id, branch, folder, base commit - and its intent, impact walk, effort and size check are worked out in one round with one review. GS1 is G0's checklist plus the size check.</p></div>
+    <div class="card"><div class="tag">S2 · GS2</div><h3>One walk, then close</h3><p>Every affected document of Phases 1 to 3 is updated in one walk over the impact set, without waves; the CodeSpecs, IR, tests and code follow when the project has them. The close runs the regression and writes one change summary. GS2 runs the change checks of G1 to G7 and G8C's checklist in one pass.</p></div>
+    <div class="card"><div class="tag">YOUR CALL</div><h3>The size check warns, you decide</h3><p>The impact walk counts the sections, documents, entities and interface operations a change touches. Above 12 sections it warns clearly, and GS1 asks for your decision to stay. <em>Continue in tom_specs</em> moves the same change into the full change mode.</p></div>
+  </div>
+  <figure class="diagram" style="margin-top:28px">
+    <img src="/assets/diagrams/small-change-steps.svg" alt="Phase S1: 00 Start, 01 Intent and Impact repeated with your answers, your review, gate GS1. Phase S2: 02 Update with your review, 03 Delta and Code only when the project has code, 04 Close with your review as acceptance, gate GS2 and the pull request. Everything lives in one change folder the full change mode can take over." width="1120" height="446">
+  </figure>
+  <div class="grid">
+    <div class="card"><div class="tag">KEPT</div><h3>What makes a change safe</h3><ul>
+      <li>The impact walk and your acceptance of it</li>
+      <li>Changes only inside the impact set; amendments you decide</li>
+      <li>Marked changes and a read-only copy against the base commit at every review</li>
+      <li>Requirement confirmation; <code>changeId</code> in revision entries and commits</li>
+      <li>The branch, the regression, the tested pull request, one change at a time</li>
+    </ul></div>
+    <div class="card"><div class="tag">DROPPED</div><h3>What only a large change needs</h3><ul>
+      <li>The separate gates G1 to G7</li>
+      <li>Phase 3's three waves</li>
+      <li>The section walk of the whole documents - the impact walk's reading and the validation of every changed document stand in for it</li>
+      <li>The per-phase step folders</li>
+      <li>Acceptance as a phase of its own - your review of the change summary is the acceptance</li>
+    </ul></div>
+  </div>
+  <div class="prose">
+  <p>The short path reuses the change mode instead of copying it: every agent step includes the same change-mode rules,
+  and each step does what the change-mode steps it shortens do. The gates GS1 and GS2 have checklists like every other
+  gate. The process is defined and validated; its first trial on a real change is next.</p>
+  </div>
+</div></section>
 <section id="roles"><div class="wrap prose">
   <h2>Roles</h2>
   <p>Every agent step names its role, and the role's instructions travel with the prompt. A progress role and an
