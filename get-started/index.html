@@ -48,10 +48,10 @@ dart run</code></pre>
   <p>Every TomSpecs command-line tool is a command of one binary, <code>tomspecs</code>, in the package
   <a href="https://pub.dev/packages/tom_specs_clitool">tom_specs_clitool</a>. Activate it once:</p>
   <pre><code>dart pub global activate tom_specs_clitool
-dart pub global run tom_specs_clitool:tomspecs --version</code></pre>
-  <p>The package declares no executable of its own, so pub puts no <code>tomspecs</code> on your
-  <code>PATH</code>; an alias gives you the short name the rest of this page uses:</p>
-  <pre><code>alias tomspecs='dart pub global run tom_specs_clitool:tomspecs'</code></pre>
+tomspecs --version</code></pre>
+  <p><code>dart pub global activate</code> installs <code>tomspecs</code> into the pub cache's <code>bin</code>
+  folder (<code>~/.pub-cache/bin</code>, on Windows <code>%LOCALAPPDATA%\Pub\Cache\bin</code>), which must be on
+  your <code>PATH</code>; pub says so when it is not.</p>
   <p>A command is written with a leading colon, <code>tomspecs :&lt;command&gt;</code>. <code>tomspecs --help</code>
   lists them all and <code>tomspecs :&lt;command&gt; --help</code> shows one command's options. Several commands may
   run in one call; the first that fails ends the run with its exit code - 0 clean, 1 findings, 2 bad usage, 3 a
@@ -125,7 +125,9 @@ void main() {
   doc.setContent('$item/content', 'Average order turnaround: 4.2 days.');
 
   print(SpecDocumentYaml.encode(
-      document: doc, tree: d00SolutionBlueprintMetaTree, modelVersion: '1.13.3'));
+      document: doc,
+      tree: d00SolutionBlueprintMetaTree,
+      modelVersion: D00SolutionBlueprint.modelVersion));
 }</code></pre>
   <p>The same document can be written through the generated typed classes, with named getters and setters instead
   of paths, and inspected through the model's metadata. The package's
